@@ -1,0 +1,80 @@
+Starting local Bazel server (9.3.1) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target @@rattle+//library/core:core (5 packages loaded, 6 targets configured)
+Analyzing: target @@rattle+//library/core:core (5 packages loaded, 6 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (58 packages loaded, 3204 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (153 packages loaded, 6563 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+Analyzing: target @@rattle+//library/core:core (163 packages loaded, 6726 targets configured)
+
+INFO: Analyzed target @@rattle+//library/core:core (167 packages loaded, 6987 targets configured).
+[3 / 14] Running the interface step of @rattle//library/core:core; 0s linux-sandbox ... (3 actions, 2 running)
+[8 / 14] [Prepa] Action external/rattle+/bazel/logic.hashes
+[9 / 14] Checking the logic of @rattle//bazel:checked_logic; 1s linux-sandbox
+[10 / 14] [Prepa] Checking the contracts of @rattle//library/core:core
+[10 / 14] Checking the contracts of @rattle//library/core:core; 1s linux-sandbox ... (2 actions running)
+[11 / 14] Checking the contracts of @rattle//library/core:core; 4s linux-sandbox
+[11 / 14] Checking the contracts of @rattle//library/core:core; 15s linux-sandbox
+[12 / 14] [Prepa] Checking the theorem of @rattle//library/core:core
+[12 / 14] Checking the theorem of @rattle//library/core:core; 1s linux-sandbox
+[12 / 14] Checking the theorem of @rattle//library/core:core; 11s linux-sandbox
+[12 / 14] Checking the theorem of @rattle//library/core:core; 41s linux-sandbox
+[13 / 14] [Prepa] Checking the typing of @rattle//library/core:core
+[13 / 14] Checking the typing of @rattle//library/core:core; 1s linux-sandbox
+INFO: Found 1 target...
+Target @@rattle+//library/core:core up-to-date:
+  bazel-bin/external/rattle+/library/core/core.rtb
+  bazel-bin/external/rattle+/library/core/core.rts
+  bazel-bin/external/rattle+/library/core/core.rtg
+  bazel-bin/external/rattle+/library/core/core.rto
+  bazel-bin/external/rattle+/library/core/core.rti
+  bazel-bin/external/rattle+/library/core/core.rtc
+  bazel-bin/external/rattle+/library/core/core.tests.theorem
+  bazel-bin/external/rattle+/library/core/core.typing
+INFO: Elapsed time: 158.625s, Critical Path: 116.65s
+INFO: 14 processes: 2 internal, 12 linux-sandbox.
+INFO: Build completed successfully, 14 total actions

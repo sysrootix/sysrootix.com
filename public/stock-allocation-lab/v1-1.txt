@@ -1,0 +1,27 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //v1:allocation (1 packages loaded, 0 targets configured)
+Analyzing: target //v1:allocation (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //v1:allocation (1 packages loaded, 4 targets configured).
+[20 / 22] Checking the theorem of //v1:allocation; 0s linux-sandbox
+INFO: Found 1 target...
+Target //v1:allocation up-to-date:
+  bazel-bin/external/rattle+/library/core/core.rtb
+  bazel-bin/v1/allocation.rtb
+  bazel-bin/external/rattle+/library/core/core.rts
+  bazel-bin/v1/allocation.rts
+  bazel-bin/external/rattle+/library/core/core.rtg
+  bazel-bin/v1/allocation.rtg
+  bazel-bin/external/rattle+/library/core/core.rto
+  bazel-bin/v1/allocation.rto
+  bazel-bin/v1/allocation.rti
+  bazel-bin/v1/allocation.rtc
+  bazel-bin/external/rattle+/library/core/core.tests.theorem
+  bazel-bin/external/rattle+/library/core/core.typing
+  bazel-bin/v1/allocation.tests.theorem
+  bazel-bin/v1/allocation.typing
+INFO: Elapsed time: 3.005s, Critical Path: 2.28s
+INFO: 9 processes: 1 internal, 8 linux-sandbox.
+INFO: Build completed successfully, 9 total actions

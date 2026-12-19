@@ -1,0 +1,59 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //broken_conservation:allocation (1 packages loaded, 0 targets configured)
+Analyzing: target //broken_conservation:allocation (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //broken_conservation:allocation (1 packages loaded, 4 targets configured).
+ERROR: broken_conservation/BUILD.bazel:3:15: Checking the theorem of //broken_conservation:allocation failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //broken_conservation:allocation) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name allocation --output bazel-out/k8-fastbuild/bin/broken_conservation/allocation.theorem --threads 12 --logic-hashes ... (remaining 95 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `step` has goals that its tactic doesn't prove
+ --> broken_conservation/src/lib.rt:3:1
+  |
+3 | pub fn step(stock: u32, left: u32, issued: u32, reserve: u32, demand: u32, pack: u32) -> (u32, u32, u32)
+  | ^
+      this-call : ThisCall
+      args : { stock : ℕ; left : ℕ; issued : ℕ; reserve : ℕ; demand : ℕ; pack : ℕ; }
+      requires : ⟦balanced : issued + left ≡ stock; positive : 0 < pack; covered : reserve ≤ left⟧ where stock = args.stock, left = args.left, issued = args.issued, reserve = args.reserve, pack = args.pack
+      ranges : { stock : args.stock < (2 ^ 32); left : args.left < (2 ^ 32); issued : args.issued < (2 ^ 32); reserve : args.reserve < (2 ^ 32); demand : args.demand < (2 ^ 32); pack : args.pack < (2 ^ 32); }
+      available : { result : ℕ; is : available.result ≡ args.left - args.reserve; range : available.result < (2 ^ 32); }
+      if-demand-available : { limit : ℕ; branch :
+      | inl way
+        if-demand-available : { is : args.demand < available.result; }
+        limit-is : if-demand-available.limit ≡ args.demand
+      | inr way
+        if-demand-available : { is : available.result ≤ args.demand; }
+        limit-is : if-demand-available.limit ≡ available.result
+      }
+      ranges-if-demand-available : { limit : if-demand-available.limit < (2 ^ 32); }
+      quantity : { result : ℕ; is : quantity.result ≡ (if-demand-available.limit / args.pack) * args.pack; range : quantity.result < (2 ^ 32); }
+    goal returns-clause-remaining, line 18 : ⟦result.1 + result.0 ≡ left⟧ where left = args.left, result = { 0 = quantity.result; 1 = args.left; 2 = args.issued + quantity.result; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.allocation.contracts.step-ensures-remaining {𝓁} record {} known.this-call known.args.stock known.args.left known.args.issued known.args.reserve known.args.demand known.args.pack (known.quantity.result, known.args.left, Prim.Native.Nat.◌+◌ known.args.issued known.quantity.result)`
+      -- at `known.args.left` = `2`, `known.quantity.result` = `1`, `known.if-demand-available.limit` = `1`, `known.args.pack` = `1`, `Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌/◌ known.if-demand-available.limit known.args.pack) known.args.pack`
+      -- = `1`, `Prim.Native.Nat.◌*◌ known.args.pack (Prim.Native.Nat.◌/◌ known.if-demand-available.limit known.args.pack)` = `1`, `known.available.result` = `2`
+      -- `Prim.Native.Nat.◌-◌ known.args.left known.args.reserve` = `2`, `known.args.stock` = `2`, `known.args.demand` = `1`, `Prim.Native.Nat.◌%◌ known.if-demand-available.limit known.args.pack`
+      -- = `0`, `known.args.reserve` = `0`, `known.args.issued` = `0`
+    goal returns-clause-conservation, line 18 : ⟦result.1 + result.2 ≡ stock⟧ where stock = args.stock, result = { 0 = quantity.result; 1 = args.left; 2 = args.issued + quantity.result; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.allocation.contracts.step-ensures-conservation {𝓁} record {} known.this-call known.args.stock known.args.left known.args.issued known.args.reserve known.args.demand known.args.pack (known.quantity.result, known.args.left, Prim.Native.Nat.◌+◌ known.args.issued known.quantity.result)`
+      -- at `known.args.left` = `2`, `known.args.stock` = `2`, `known.args.issued` = `0`, `known.quantity.result` = `1`, `known.if-demand-available.limit` = `1`, `known.args.pack` = `1`, `Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌/◌ known.if-demand-available.limit known.args.pack) known.args.pack`
+      -- = `1`, `Prim.Native.Nat.◌*◌ known.args.pack (Prim.Native.Nat.◌/◌ known.if-demand-available.limit known.args.pack)` = `1`, `known.available.result` = `2`
+      -- `Prim.Native.Nat.◌-◌ known.args.left known.args.reserve` = `2`, `known.args.demand` = `1`, `Prim.Native.Nat.◌%◌ known.if-demand-available.limit known.args.pack` = `0`, `known.args.reserve`
+      -- = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.allocation.crate.needs use step-returns-clause-remaining-goal
+      pub step-returns-clause-remaining {𝓁} : step-returns-clause-remaining-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      step-returns-clause-remaining known = grind_qf
+
+found 1 error
+Target //broken_conservation:allocation failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.785s, Critical Path: 1.50s
+INFO: 8 processes: 2 internal, 6 linux-sandbox.
+ERROR: Build did NOT complete successfully
