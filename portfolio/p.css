@@ -10,8 +10,8 @@
   --line: rgba(243, 240, 232, 0.12);
   --glow: rgba(243, 240, 232, 0.42);
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
-  --font: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --display: "Unbounded", "Space Grotesk", ui-sans-serif, sans-serif;
+  --font: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --display: "Unbounded", "Onest", ui-sans-serif, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --accent: #ff4a3d;
   --accent-soft: rgba(255, 74, 61, 0.35);

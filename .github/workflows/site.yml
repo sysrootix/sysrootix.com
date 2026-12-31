@@ -1,0 +1,37 @@
+name: site
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .claude/verify.sh
+  indexnow:
+    # Сообщает Яндексу, Bing и другим поисковикам об обновлении. Google берёт адреса из sitemap.xml сам.
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Дождаться выкладки Pages
+        run: |
+          for i in $(seq 40); do
+            curl -fsS "https://sysrootix.com/sitemap.xml?t=$i" -o live.xml && cmp -s live.xml sitemap.xml && curl -fsS https://sysrootix.com/ef108e6409bed64a213b582ef08372da.txt >/dev/null && exit 0
+            sleep 15
+          done
+          echo "Pages не обновился за 10 минут"; exit 1
+      - name: IndexNow
+        run: |
+          grep -o '<loc>[^<]*' sitemap.xml | cut -c6- | jq -R . | jq -s '{host:"sysrootix.com",key:"ef108e6409bed64a213b582ef08372da",urlList:.}' > body.json
+          for host in api.indexnow.org yandex.com; do
+            code=$(curl -s -o answer.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://$host/indexnow)
+            echo "$host $code $(head -c 200 answer.txt)"
+            case $code in 200|202) ;; *) echo "::warning::$host ответил $code";; esac
+          done

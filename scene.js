@@ -8,6 +8,8 @@ import * as THREE from "./assets/vendor/three.module.min.js";
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse = window.matchMedia("(pointer: coarse)").matches;
 const canvas = document.getElementById("scene");
+// На главной текст слева, знак стоит за телефонами справа (data-hero="right"). В портфолио он по центру.
+const heroRight = canvas?.dataset.hero === "right";
 
 function supportsGL() {
   try {
@@ -393,9 +395,9 @@ function start() {
     const halfH = camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const halfW = halfH * aspect;
     if (aspect < 0.8) {
-      layout = { heroX: 0, heroY: halfH * 0.36, sideX: 0 };
+      layout = { heroX: 0, heroY: halfH * (heroRight ? -0.62 : 0.36), sideX: 0 };
     } else if (w >= 1100) {
-      layout = { heroX: -halfW * 0.12, heroY: 0, sideX: halfW * 0.3 };
+      layout = { heroX: halfW * (heroRight ? 0.44 : -0.12), heroY: 0, sideX: halfW * (heroRight ? 0.44 : 0.3) };
     } else {
       layout = { heroX: 0, heroY: 0, sideX: halfW * 0.18 };
     }
@@ -456,7 +458,7 @@ function start() {
   });
 
   window.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("a, button, input, dialog, .term, .card, .pay, .mini")) return;
+    if (e.target.closest("a, button, input, dialog, .term, .card, .pay, .mini, label, textarea, summary, form, .field")) return;
     worldFromClient(e.clientX, e.clientY, uniforms.uPulseAt.value);
     pulse = 1;
   }, { passive: true });
