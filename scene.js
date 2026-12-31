@@ -508,7 +508,7 @@ function start() {
 
   function frame(now) {
     if (!visible) return;
-    const ms = now - last;
+    const ms = Math.max(0, now - last); // the first frame can be stamped earlier than `last`
     const dt = Math.min(0.05, ms / 1000);
     last = now;
     adapt(ms);
