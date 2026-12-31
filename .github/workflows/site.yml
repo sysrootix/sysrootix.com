@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: bash .claude/verify.sh
   indexnow:
     # Сообщает Яндексу, Bing и другим поисковикам об обновлении. Google берёт адреса из sitemap.xml сам.
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Дождаться выкладки Pages
         run: |
           for i in $(seq 40); do
