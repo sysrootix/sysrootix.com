@@ -83,7 +83,14 @@
   function heavy() {
     if (navigator.connection?.saveData) return;
     const canvas = $("#scene");
-    if (canvas) import(canvas.dataset.src).catch(() => {});
+    if (canvas) {
+      const scene = () => import(canvas.dataset.src).catch(() => {});
+      // На телефоне 3D-фон ждёт первого касания или прокрутки, чтобы не занимать процессор при открытии.
+      if (matchMedia("(pointer: coarse)").matches || innerWidth <= 900) {
+        const go = () => { ["touchstart", "scroll", "keydown"].forEach((n) => removeEventListener(n, go)); setTimeout(scene, 250); };
+        ["touchstart", "scroll", "keydown"].forEach((n) => addEventListener(n, go, { passive: true }));
+      } else scene();
+    }
     const blade = $(".blade");
     if (blade && !reduce && innerWidth > 900) {
       blade.src = blade.dataset.src;
