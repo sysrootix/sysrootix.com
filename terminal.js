@@ -44,8 +44,6 @@
       `<span class="dim">langs</span>   typescript, rust, swift`,
       `<span class="dim">role</span>    full-stack / devops / marketing`,
       `<span class="dim">uptime</span>  ${Math.round(performance.now() / 1000)}s ${ru() ? "(эта вкладка)" : "(this tab)"}`,
-      `<span class="dim">session</span> ${sx().session ? sx().session() : "—"}`,
-      `<span class="dim">visits</span>  ${sx().views ? sx().views() : 1}`,
       `<span class="dim">gpu</span>     ${gpuName()}`,
     ];
     const rows = Math.max(SIGIL.length, info.length);
@@ -73,7 +71,7 @@
     print(ru() ? "удаляю всё..." : "deleting everything...", "err");
     input.disabled = true;
     html.classList.add("shake");
-    const bits = [...document.querySelectorAll("main .title, main .lead, main .card, main .fact, main h1, main .pay, main .mail")];
+    const bits = [...document.querySelectorAll("main h1, main .h2, main .lead, main .btn, main .case-pics, main .hero-phones, main .facts div")];
     bits.forEach((el) => {
       el.style.transition = "transform 1.4s cubic-bezier(.5,0,.9,.4), opacity 1.4s ease";
       el.style.transform = `translateY(${110 + Math.random() * 60}vh) rotate(${(Math.random() - 0.5) * 80}deg)`;
@@ -168,7 +166,9 @@
       print(ru() ? "ты — guest. а здесь живёт sysrootix: full-stack разработчик, devops и маркетолог." : "you are guest. this place belongs to sysrootix: full-stack developer, devops and marketer.");
     },
     about() {
-      print(esc(sx().t ? sx().t("aboutText") : ""));
+      print(ru()
+        ? "никита терехин, разработчик из хабаровска. веду весь IT двух розничных сетей: приложения, crm, 1С, сайты и серверы."
+        : "nikita terekhin, a developer from khabarovsk. i run the entire IT of two retail chains: apps, crm, ERP, websites and servers.");
     },
     projects() {
       const rows = [
@@ -176,10 +176,11 @@
         ["Medusa", ru() ? "ритейл: лояльность, mini app, админка" : "retail: loyalty, mini app, admin", "https://mda-medusa.ru"],
         ["sysrootix.watch", ru() ? "личный кинотеатр" : "personal cinema", links.watch],
         ["RootDesk", ru() ? "общий inbox обращений" : "shared inbox", "https://rootdesk.mda-platform.top/"],
-        ["Omut", ru() ? "мессенджер для iOS, скоро" : "iOS messenger, soon", "https://omut.chat"],
+        ["Bandito", ru() ? "команда ии-агентов на вашем сервере" : "a crew of AI agents on your server", "https://bandito.dev"],
+        ["Omut", ru() ? "telegram и whatsapp в одном окне" : "telegram and whatsapp in one app", "https://omut.chat"],
         ["CheckUsage", ru() ? "меню-бар macOS" : "macOS menu bar app", "https://github.com/sysrootix/check-usage"],
         ["polchisha", ru() ? "3d survivors в браузере" : "3d survivors in the browser", "https://sysrootix.github.io/polchisha/"],
-        ["katana.exe", ru() ? "3d мини-игра" : "3d mini-game", "game.html"],
+        ["katana.exe", ru() ? "3d мини-игра" : "3d mini-game", "/game.html"],
       ];
       rows.forEach(([name, what, url]) => {
         if (!url) return print(`  <b>${esc(name.padEnd(16))}</b><span class="dim">${esc(what)}</span>`);
@@ -196,20 +197,7 @@
       print(`  mail      <a href="mailto:root@sysrootix.com">root@sysrootix.com</a>`);
       print(`  telegram  <a href="${links.telegram}" target="_blank" rel="noopener noreferrer">@sysrootix</a>`);
     },
-    crypto() {
-      document.querySelectorAll(".pay-row").forEach((row, i) => {
-        const name = row.querySelector("[data-name]")?.getAttribute("data-name") || "";
-        const addr = row.querySelector(".copy")?.getAttribute("data-copy") || "";
-        print(`  <span class="dim">[${i + 1}]</span> ${esc(name.padEnd(11))}${esc(addr)}`);
-      });
-      print(`<span class="dim">${ru() ? "  copy <номер> — скопировать адрес" : "  copy <n> — copy an address"}</span>`);
-    },
-    copy(arg) {
-      const btn = document.querySelectorAll(".pay-row .copy")[Number(arg) - 1];
-      if (!btn) return print(ru() ? "copy: нет такого номера" : "copy: no such number", "err");
-      sx().copy?.(btn.getAttribute("data-copy") || "");
-      print(ru() ? "скопировано ✓" : "copied ✓", "ok");
-    },
+    crypto() { print(`  <a href="/support/">sysrootix.com/support</a>`); },
     neofetch,
     time() {
       const f = (tz) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date());
@@ -218,7 +206,7 @@
     date() { COMMANDS.time(); },
     play() {
       print(ru() ? "запускаю katana.exe..." : "launching katana.exe...", "ok");
-      setTimeout(() => { window.location.href = "game.html"; }, 500);
+      setTimeout(() => { window.location.href = "/game.html"; }, 500);
     },
     open(arg) {
       const url = links[(arg || "").toLowerCase()];
@@ -226,7 +214,7 @@
       window.open(url, "_blank", "noopener");
       print(`→ ${esc(url)}`, "ok");
     },
-    lang() { sx().toggleLang?.(); print(`lang → ${sx().lang}`, "ok"); },
+    lang() { sx().toggleLang?.(); },
     sound() { sx().toggleSound?.(); print(ru() ? "звук переключён" : "sound toggled", "ok"); },
     ls() { print("about.txt  projects/  katana.exe*  secrets/  .bash_history"); },
     "ls -la": () => COMMANDS.ls(),
@@ -254,7 +242,7 @@
     ping() { print(`PING sysrootix.com: 64 bytes, time=${(Math.random() * 20 + 3).toFixed(1)} ms\n${ru() ? "жив." : "alive."}`, "ok"); },
     uptime() { print(`up ${Math.round(performance.now() / 1000)}s, 1 user, load average: 0.42, 0.13, 0.37`); },
     vim() { print(ru() ? "ты вошёл в vim. выхода нет. (шучу: exit)" : "you entered vim. there is no escape. (kidding: exit)", "dim"); },
-    hello() { print(ru() ? "привет 👋" : "hi 👋"); },
+    hello() { print(ru() ? "привет " : "hi "); },
     "привет": () => COMMANDS.hello(),
     katana() { COMMANDS.play(); },
     coffee() { print("  ( (\n   ) )\n ........\n |      |]\n \\      /\n  `----'  " + (ru() ? "держи ☕" : "here ☕")); },
@@ -263,6 +251,8 @@
     clear() { out.innerHTML = ""; },
     exit() { close(); },
   };
+
+  Object.setPrototypeOf(COMMANDS, null);
 
   function run(raw) {
     const line = raw.trim();

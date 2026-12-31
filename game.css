@@ -6,8 +6,8 @@
   --glow: rgba(243, 240, 232, 0.42);
   --ember: #ff4a3d;
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
-  --font: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --display: "Unbounded", "Space Grotesk", ui-sans-serif, sans-serif;
+  --font: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --display: "Unbounded", "Onest", ui-sans-serif, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
 
