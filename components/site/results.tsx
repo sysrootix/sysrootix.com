@@ -5,13 +5,13 @@ export function Results({ lang }: { lang: Lang }) {
   const t = home[lang].results
   const num = (n: number) => n.toLocaleString(lang === "ru" ? "ru-RU" : "en-US")
   return (
-    <section id="results" className="bg-sand py-20 lg:py-28">
+    <section id="results" className="widen dark bg-[#11110f] py-20 text-foreground lg:py-32">
       <div className="wrap">
         <SectionHead title={t.title} lead={t.lead} />
         <ul className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:mt-16 lg:gap-x-16 lg:gap-y-20">
           {t.items.map((r, i) => (
             <li key={r.big} data-reveal style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties} className="flex flex-col">
-              <p className="text-[clamp(3.5rem,7vw,6rem)] leading-none font-[550] tracking-[-0.05em] tabular-nums">{r.big}</p>
+              <p className="text-[clamp(3.5rem,7vw,6rem)] leading-none font-[550] tracking-[-0.05em] tabular-nums" data-count>{r.big}</p>
               <h3 className="mt-3 text-[22px] leading-tight font-medium tracking-[-0.025em]">{r.title}</h3>
               <p className="mt-2 max-w-[32rem] text-[17px] leading-relaxed text-muted-foreground">{r.text}</p>
               {r.a !== undefined && r.b !== undefined && (
@@ -27,6 +27,7 @@ export function Results({ lang }: { lang: Lang }) {
                   ))}
                 </dl>
               )}
+              {r.a === undefined && <div aria-hidden className="ticks mt-7 h-[4.75rem] max-w-[32rem]" />}
             </li>
           ))}
         </ul>

@@ -27,7 +27,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <Results lang={lang} />
       <Process lang={lang} />
       <Services lang={lang} />
-      <Faq title={t.faq.title} items={t.faq.items} />
+      <Faq title={t.faq.title} items={t.faq.items} art={{ alt: t.faq.alt, play: t.hero.play, pause: t.hero.pause }} />
       <Contact lang={lang} />
     </>
   )

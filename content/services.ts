@@ -55,7 +55,7 @@ export const services: Service[] = [
     description: "Telegram Mini App и боты: каталог, бонусная карта, бронь, рассылки, бот для сотрудников. Вход без пароля, связь с CRM и 1С.",
     h1: "Telegram Mini App и боты для бизнеса",
     lead: "Человек нажимает кнопку в чате и сразу попадает в магазин или личный кабинет. Ничего скачивать не нужно, вход уже выполнен.",
-    pics: [{ src: "/assets/app/mda-services.webp", alt: "Telegram Mini App сети Medusa: каталог, магазины, призы" }, { src: "/assets/app/lb-card.webp", alt: "Профиль в Telegram Mini App 5LB: бонусная карта и колесо призов, данные вымышлены" }],
+    pics: [{ src: "/assets/app/mda-card.webp", alt: "Бонусная карта в Telegram Mini App сети Medusa: баланс, статус и акции, данные вымышлены" }, { src: "/assets/app/lb-card.webp", alt: "Профиль в Telegram Mini App 5LB: бонусная карта и колесо призов, данные вымышлены" }],
     includesTitle: "Что можно сделать в Telegram",
     includes: [
       ["Витрина и бронь", "Каталог, наличие по магазинам и бронь. Подтверждение приходит туда же, в чат."],

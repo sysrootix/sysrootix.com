@@ -119,7 +119,7 @@ export function Chat({ t, hero, telegram, works, className }: { t: Home["chat"];
               <span className="mt-2.5 mb-1 grid grid-cols-3 gap-1.5">
                 {works.map(([url, name, img]) => (
                   <a key={url} href={url} data-ev="chat-case" className="group rounded-[12px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-                    <span className="block aspect-[4/5] overflow-hidden rounded-[12px]"><img src={img} alt="" width={240} height={300} fetchPriority="low" className="size-full object-cover transition-[scale] duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none" /></span>
+                    <span className="block aspect-[4/5] overflow-hidden lg:[@media(max-height:960px)]:aspect-square lg:[@media(max-height:800px)]:aspect-[6/5] rounded-[12px]"><img src={img} alt="" width={240} height={300} fetchPriority="low" className="size-full object-cover transition-[scale] duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none" /></span>
                     <span className="mt-1.5 block truncate text-[13px] leading-tight">{name}</span>
                   </a>
                 ))}
