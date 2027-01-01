@@ -1,6 +1,6 @@
 /* /portfolio — the main page's language (black + cream, particle sigil, Unbounded / Space Grotesk / JetBrains Mono),
    tuned for reading: 17px body, a labelled top nav, case studies with live screenshots.
-   Colour only from the per-section accent that scene.js sets on html[data-sec]. */
+   Colours and type are overridden by film.css. */
 :root {
   --bg: #000;
   --fg: #f3f0e8;

@@ -4,8 +4,7 @@
 <!-- Собрано tools/build.mjs из content/. Руками не править. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#070c1f">
 <title>Apps, websites and CRM for retail chains | sysrootix</title>
 <meta name="description" content="I build mobile apps, online stores, Telegram Mini Apps, loyalty programs and CRM for retail. 50+ stores already work on my systems.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -26,111 +25,154 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch.png">
-<link rel="preload" href="/assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=c7b90b64">
+<link rel="stylesheet" href="/site.css?v=e08cf2fb">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sysrootix.com/#website","url":"https://sysrootix.com/","name":"sysrootix","alternateName":"sysrootix.com","inLanguage":["ru","en"],"publisher":{"@id":"https://sysrootix.com/#person"}},{"@type":"ProfilePage","@id":"https://sysrootix.com/en/#page","url":"https://sysrootix.com/en/","name":"Apps, websites and CRM for retail chains | sysrootix","description":"I build mobile apps, online stores, Telegram Mini Apps, loyalty programs and CRM for retail. 50+ stores already work on my systems.","inLanguage":"en","isPartOf":{"@id":"https://sysrootix.com/#website"},"mainEntity":{"@id":"https://sysrootix.com/#person"}},{"@type":"Person","@id":"https://sysrootix.com/#person","name":"Nikita Terekhin","alternateName":["sysrootix","Никита Терехин"],"url":"https://sysrootix.com/","image":"https://sysrootix.com/assets/og/home.png","jobTitle":"Developer and technical lead","email":"root@sysrootix.com","address":{"@type":"PostalAddress","addressLocality":"Khabarovsk","addressCountry":"RU"},"knowsAbout":["React Native","Expo","SwiftUI","Rust","TypeScript","PostgreSQL","Telegram Mini Apps","1C:Enterprise","Bitrix","CRM","SEO","AI agents"],"sameAs":["https://github.com/sysrootix","https://x.com/sysrootix","https://t.me/sysrootix","https://youtube.com/@sysrootix"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mobile app","description":"Catalog, ordering, bonuses and push. iOS, Android and web from one project."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Telegram Mini Apps and bots","description":"A store, a loyalty card or a staff tool inside Telegram, nothing to install."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Loyalty and CRM","description":"Bonuses, audiences and campaigns that bring customers back."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"ERP and till integration","description":"Website, app and till share the same prices, stock and discounts."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites and online stores","description":"Catalog, pickup, payments and pages people find in search."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI agents","description":"An agent builds an audience, writes a report or fixes the catalog. A person approves anything risky."}}]},{"@type":"FAQPage","@id":"https://sysrootix.com/en/#faq","mainEntity":[{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on the scope, so I won't make up a number. Tell me what you need and what you have: I'll split it into stages, each with its own price. You can start with one."}},{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"A bot or a simple site is quicker, an app with loyalty and ERP goes in stages. You get a date once I've studied the task, and a working part well before the end."}},{"@type":"Question","name":"Do you only work with stores?","acceptedAnswer":{"@type":"Answer","text":"No. Retail is where I have the most experience, but my own products are different: a messenger, Mac apps, games. If a task isn't for me, I'll say so."}},{"@type":"Question","name":"Do you work remotely?","acceptedAnswer":{"@type":"Answer","text":"Yes. I live in Khabarovsk, UTC+10, and I'm online from 10:00 to 23:00 local time. That's 0:00 to 13:00 UTC."}},{"@type":"Question","name":"AI writes the code. Is that safe?","acceptedAnswer":{"@type":"Answer","text":"As safe as the checks around it. Every change goes through tests and review, and I design and read anything about money myself. More than fifty stores work on these systems every day."}},{"@type":"Question","name":"What do I keep afterwards?","acceptedAnswer":{"@type":"Answer","text":"A repository with the code, automatic releases and a description of how it all works. Another developer can carry on."}}]}]}</script>
 </head>
 <body class="home">
 <a class="skip" href="#main">skip to content</a>
-<video class="blade" muted loop playsinline preload="none" poster="/assets/katana.webp" data-src="/assets/katana.mp4?v=2" aria-hidden="true" tabindex="-1"></video>
-<canvas id="scene" data-hero="right" data-src="/scene.js?v=92044cf5" aria-hidden="true"></canvas>
 <header class="bar" id="bar">
   <a class="logo" href="/en/"><svg viewBox="0 0 100 100" aria-hidden="true" class="mark"><circle cx="50" cy="50" r="46"/><path d="M50 90 26.489 17.639 88.042 62.361H11.958L73.511 17.639z"/></svg><span>sysrootix</span></a>
-  <nav class="bar-nav" id="nav" aria-label="menu"><a href="#works">work</a><a href="#services">services</a><a href="#process">process</a><a href="#faq">questions</a><a href="/portfolio/en/">portfolio</a><a class="nav-lang" href="/" hreflang="ru" lang="ru" aria-label="Русская версия">ru</a></nav>
+  <nav class="bar-nav" id="nav" aria-label="menu"><a href="#works">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">Questions</a><a href="/portfolio/en/">Portfolio</a></nav>
   <div class="bar-side">
-    <button class="ib" id="sound" type="button" aria-pressed="false" aria-label="Music" data-ev="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path class="line on" d="M16 9.5a4.5 4.5 0 0 1 0 5M18.4 7a8 8 0 0 1 0 10"/><path class="line off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
-    <button class="ib js-term" type="button" aria-label="Terminal" data-ev="terminal"><span aria-hidden="true">&gt;_</span></button>
-    <a class="btn btn-s" href="#brief">start a project</a>
-    <button class="ib burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="menu" data-open="menu" data-close="close"><i></i><i></i></button>
+    <a class="lang" href="/" hreflang="ru" lang="ru" aria-label="RU, русская версия">RU</a>
+    <a class="btn btn-s" href="https://t.me/sysrootix?text=Hi!%20I'm%20writing%20from%20your%20website%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Message me</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="menu" data-open="menu" data-close="close"><i></i><i></i></button>
   </div>
 </header>
 <main id="main">
-<section class="hero" id="top" data-shape="0">
-  <div class="wrap hero-in">
-    <div class="hero-text">
-      <h1>Apps, websites and CRM for retail</h1>
-      <p class="lead">I'm Nikita Terekhin, sysrootix. I run the entire IT of two retail chains on my own, from the till to the app in a customer's pocket. I can build the same for you.</p>
-      <div class="cta"><a class="btn" href="https://t.me/sysrootix?text=Hi!%20I'm%20writing%20from%20your%20website%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.3 3.4 10.9c-1.2.5-1.2 1.1-.2 1.4l4.4 1.4 1.7 5.3c.2.6.4.8 1 .8.5 0 .7-.2 1-.6l2.4-3.3 4.6 3.4c.8.5 1.4.2 1.6-.8L21.7 5.4c.3-1.3-.5-1.9-1-1.1zM8.8 13.6l8.8-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.3-1.9-4.5z"/></svg>Message on Telegram</a><a class="btn btn-line" href="#works">See the work</a></div>
-      <p class="now" id="now" data-on="online now" data-off="back at 10:00" data-city="in Khabarovsk (UTC+10)" hidden></p>
+<section class="flight" id="top" data-flight>
+  <div class="flight-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="shot shot-hero" data-film="shop" data-v="5b5b0d4a" data-at=".74,.5" data-to=".8,.47" data-at-m=".62,.5" data-to-m=".77,.31">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/shop-m.webp?v=5b5b0d4a" width="1080" height="1919"><img src="/assets/film/shop.webp?v=5b5b0d4a" srcset="/assets/film/shop-1200.webp?v=5b5b0d4a 1200w, /assets/film/shop.webp?v=5b5b0d4a 2400w" sizes="100vw" width="2400" height="1351" alt="A shop by the river late in the evening, lights on inside" style="object-position:74% 50%" fetchpriority="high" decoding="async"></picture>
+      <div class="copy"><div class="wrap">
+        <h1 class="h1">Apps, websites and CRM for retail</h1>
+        <p class="lead">I'm Nikita Terekhin. I run the entire IT of two retail chains on my own, from the till to the app in a customer's pocket. I can build the same for you.</p>
+        <div class="cta"><a class="btn" href="https://t.me/sysrootix?text=Hi!%20I'm%20writing%20from%20your%20website%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.3 3.4 10.9c-1.2.5-1.2 1.1-.2 1.4l4.4 1.4 1.7 5.3c.2.6.4.8 1 .8.5 0 .7-.2 1-.6l2.4-3.3 4.6 3.4c.8.5 1.4.2 1.6-.8L21.7 5.4c.3-1.3-.5-1.9-1-1.1zM8.8 13.6l8.8-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.3-1.9-4.5z"/></svg>Message on Telegram</a><a class="btn btn-line" href="#works">See the work</a></div>
+      </div></div>
     </div>
-    <div class="hero-phones"><img src="/portfolio/img/hero-mda.webp" srcset="/assets/img/hero-mda-420.webp 420w, /portfolio/img/hero-mda.webp 927w" sizes="(max-width: 760px) 42vw, 300px" width="927" height="1800" alt="The Medusa app: a customer's bonus balance" class="ph-b" fetchpriority="high" decoding="async"><img src="/portfolio/img/hero-lb.webp" srcset="/assets/img/hero-lb-420.webp 420w, /portfolio/img/hero-lb.webp 936w" sizes="(max-width: 760px) 46vw, 330px" width="936" height="1800" alt="The 5LB app: a sports nutrition catalog" class="ph-a" fetchpriority="high" decoding="async"></div>
-    <dl class="facts"><div><dt>50+</dt><dd>stores run on my systems</dd></div><div><dt>65,000+</dt><dd>customers in the loyalty databases</dd></div><div><dt>20+</dt><dd>systems in production right now</dd></div></dl>
+    <div class="shot shot-till" data-film="till" data-v="89184d50" data-at=".72,.5" data-to=".855,.45" data-at-m=".6,.5" data-to-m=".78,.33">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/till-m.webp?v=89184d50" width="1080" height="1919"><img src="/assets/film/till.webp?v=89184d50" srcset="/assets/film/till-1200.webp?v=89184d50 1200w, /assets/film/till.webp?v=89184d50 2400w" sizes="100vw" width="2400" height="1351" alt="A till and a card reader on a stone counter" style="object-position:72% 50%" loading="lazy" decoding="async"></picture>
+      <div class="copy"><div class="wrap">
+        <h2 class="h1">The till knows the customer</h2>
+        <p class="lead">Discounts and bonuses apply by themselves. The cashier types nothing.</p>
+        <p><a class="more" href="#services">Loyalty and CRM<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div></div>
+    </div>
+    <div class="shot shot-stock" data-film="stock" data-v="4eb5ced0" data-at=".5,.5" data-to=".497,.49" data-at-m=".5,.5" data-to-m=".495,.38">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/stock-m.webp?v=4eb5ced0" width="1080" height="1919"><img src="/assets/film/stock.webp?v=4eb5ced0" srcset="/assets/film/stock-1200.webp?v=4eb5ced0 1200w, /assets/film/stock.webp?v=4eb5ced0 2400w" sizes="100vw" width="2400" height="1351" alt="The stock room: shelves full of goods all the way to the door" style="object-position:50% 50%" loading="lazy" decoding="async"></picture>
+      <div class="copy"><div class="wrap">
+        <h2 class="h1">Stock, site and till agree</h2>
+        <p class="lead">Prices and stock match everywhere. Nobody sells what is already gone.</p>
+        <p><a class="more" href="#services">ERP integration<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div></div>
+    </div>
+    <div class="shot shot-phone" data-film="phone" data-v="12577ea7" data-at=".5,.5" data-to=".5,.5" data-at-m=".5,.5" data-to-m=".5,.03">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/phone-m.webp?v=12577ea7" width="1080" height="1919"><img src="/assets/film/phone.webp?v=12577ea7" srcset="/assets/film/phone-1200.webp?v=12577ea7 1200w, /assets/film/phone.webp?v=12577ea7 2400w" sizes="100vw" width="2400" height="1351" alt="A phone on the counter showing the Medusa app with a bonus balance" style="object-position:50% 50%" loading="lazy" decoding="async"></picture>
+      <div class="copy"><div class="wrap">
+        <h2 class="h1">The app brings them back</h2>
+        <p class="lead">Customers see their bonuses, order and return. On the screen is the real app of the Medusa chain.</p>
+        <p><a class="more" href="#services">Mobile app<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div></div>
+    </div>
   </div>
 </section>
 
-<section class="works wrap" id="works" data-shape="1">
-  <h2 class="h2 rv">Two retail chains already run on this</h2>
-  <p class="lead rv">Everything is live. Open the sites and the apps and try them.</p>
-  <article class="case case-lb">
-    <div class="case-pics rv"><img src="/portfolio/img/site-lb.webp" srcset="/assets/img/site-lb-800.webp 800w, /portfolio/img/site-lb.webp 1440w" sizes="(max-width: 900px) 100vw, 760px" width="1440" height="900" alt="The 5lb.pro home page" class="case-wide" loading="lazy" decoding="async"><img src="/portfolio/img/p-lb-3.webp" srcset="/assets/img/p-lb-3-420.webp 420w, /portfolio/img/p-lb-3.webp 680w" sizes="(max-width: 900px) 38vw, 250px" width="680" height="1500" alt="A product page in the 5LB app" class="case-phone" loading="lazy" decoding="async"></div>
-    <div class="case-text">
-      <h3 class="rv">5LB</h3>
-      <p class="kind rv">sports nutrition stores in Khabarovsk and Vladivostok</p>
-      <p class="rv">The chain needed its own app with bonuses and ordering, a CRM for marketing, and all of it connected to the tills and stock in 1C.</p>
-      <ul class="rv"><li>One app for iOS, Android and the web</li><li>Bonuses, a prize wheel, referrals</li><li>CRM with audiences, campaigns and an AI agent</li><li>A website with catalog, pickup and instant payment</li></ul>
-      <p class="links rv"><a href="https://5lb.pro" target="_blank" rel="noopener noreferrer">5lb.pro<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a href="https://mobile.5lb.pro" target="_blank" rel="noopener noreferrer">The app<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a href="/portfolio/en/#case-lb">Full case study<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+<section class="reel" id="works" data-reel aria-label="Work">
+  <div class="reel-stage">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="reel-title wrap">Work</h2>
+    <article class="slide on" id="5lb" data-film="lb" data-v="8d1a85ff" data-at=".6,.5" data-to=".69,.49" data-to-m=".5,.33">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/lb-m.webp?v=8d1a85ff" width="1080" height="1919"><img src="/assets/film/lb.webp?v=8d1a85ff" srcset="/assets/film/lb-1200.webp?v=8d1a85ff 1200w, /assets/film/lb.webp?v=8d1a85ff 2400w" sizes="100vw" width="2400" height="1351" alt="The 5LB app on a phone in a cloud of orange protein powder" style="object-position:60% 50%" loading="lazy" decoding="async"></picture>
+      <div class="slide-text wrap">
+        <h3>5LB</h3>
+        <p class="lead">A sports nutrition chain. One app for iOS, Android and the web, a store with payments, a CRM with campaigns, and bonuses connected to the tills.</p>
+        <p class="links"><a class="btn btn-m" href="https://5lb.pro" target="_blank" rel="noopener noreferrer">Website<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn btn-m btn-line" href="https://mobile.5lb.pro" target="_blank" rel="noopener noreferrer">App<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn btn-m btn-line" href="/portfolio/en/#case-lb">Case study</a></p>
+      </div>
+    </article>
+    <article class="slide" id="medusa" data-film="mda" data-v="0e4f3086" data-at=".6,.5" data-to=".7,.49" data-to-m=".5,.33">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/mda-m.webp?v=0e4f3086" width="1080" height="1919"><img src="/assets/film/mda.webp?v=0e4f3086" srcset="/assets/film/mda-1200.webp?v=0e4f3086 1200w, /assets/film/mda.webp?v=0e4f3086 2400w" sizes="100vw" width="2400" height="1351" alt="The Medusa app on a phone among glowing jellyfish" style="object-position:60% 50%" loading="lazy" decoding="async"></picture>
+      <div class="slide-text wrap">
+        <h3>Medusa</h3>
+        <p class="lead">A chain of 40+ stores and a franchise. 54,000 people collect bonuses in the app and Telegram, and the till works out their discounts.</p>
+        <p class="links"><a class="btn btn-m" href="https://mda-medusa.ru" target="_blank" rel="noopener noreferrer">Website<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn btn-m btn-line" href="https://app.mda-platform.top" target="_blank" rel="noopener noreferrer">App<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn btn-m btn-line" href="/portfolio/en/#case-mda">Case study</a></p>
+      </div>
+    </article>
+    <article class="slide" id="bandito" data-film="bandito" data-v="0c0c6a3d" data-at=".62,.5" data-to=".76,.5" data-to-m=".5,.33">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/bandito-m.webp?v=0c0c6a3d" width="1080" height="1919"><img src="/assets/film/bandito.webp?v=0c0c6a3d" srcset="/assets/film/bandito-1200.webp?v=0c0c6a3d 1200w, /assets/film/bandito.webp?v=0c0c6a3d 2400w" sizes="100vw" width="2400" height="1351" alt="A raccoon at a desk looking at a laptop with the Bandito website" style="object-position:62% 50%" loading="lazy" decoding="async"></picture>
+      <div class="slide-text wrap">
+        <h3>Bandito</h3>
+        <p class="lead">My product for people who work with AI. One shared memory for Claude, Codex and Cursor, kept on your own computer.</p>
+        <p class="links"><a class="btn btn-m" href="https://bandito.dev/" target="_blank" rel="noopener noreferrer">Open Bandito<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+      </div>
+    </article>
+    <article class="slide" id="omut" data-film="omut" data-v="e00d6750" data-at=".6,.5" data-to=".73,.48" data-to-m=".5,.33">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/omut-m.webp?v=e00d6750" width="1080" height="1919"><img src="/assets/film/omut.webp?v=e00d6750" srcset="/assets/film/omut-1200.webp?v=e00d6750 1200w, /assets/film/omut.webp?v=e00d6750 2400w" sizes="100vw" width="2400" height="1351" alt="The Omut messenger on a phone by a forest whirlpool" style="object-position:60% 50%" loading="lazy" decoding="async"></picture>
+      <div class="slide-text wrap">
+        <h3>Omut</h3>
+        <p class="lead">My messenger. Telegram, WhatsApp and its own chat in one app for iPhone, iPad and Mac.</p>
+        <p class="links"><a class="btn btn-m" href="https://omut.chat" target="_blank" rel="noopener noreferrer">Open Omut<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+      </div>
+    </article>
+    <div class="reel-nav wrap" role="group" aria-label="Choose a project">
+      <div class="reel-tabs"><button type="button" data-go="0" data-ev="reel" aria-pressed="true"><img src="/assets/film/lb-1200.webp?v=8d1a85ff" width="1200" height="676" alt="" loading="lazy" decoding="async"><span>5LB</span></button><button type="button" data-go="1" data-ev="reel" aria-pressed="false"><img src="/assets/film/mda-1200.webp?v=0e4f3086" width="1200" height="676" alt="" loading="lazy" decoding="async"><span>Medusa</span></button><button type="button" data-go="2" data-ev="reel" aria-pressed="false"><img src="/assets/film/bandito-1200.webp?v=0c0c6a3d" width="1200" height="676" alt="" loading="lazy" decoding="async"><span>Bandito</span></button><button type="button" data-go="3" data-ev="reel" aria-pressed="false"><img src="/assets/film/omut-1200.webp?v=e00d6750" width="1200" height="676" alt="" loading="lazy" decoding="async"><span>Omut</span></button></div>
+      <div class="reel-steps"><button type="button" data-step="-1" data-ev="reel" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" data-step="1" data-ev="reel" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     </div>
-  </article>
-  <article class="case case-mda">
-    <div class="case-pics rv"><img src="/portfolio/img/web-mda.webp" srcset="/assets/img/web-mda-800.webp 800w, /portfolio/img/web-mda.webp 1440w" sizes="(max-width: 900px) 100vw, 760px" width="1440" height="900" alt="The Medusa loyalty app page" class="case-wide" loading="lazy" decoding="async"><img src="/portfolio/img/p-mda-1.webp" srcset="/assets/img/p-mda-1-420.webp 420w, /portfolio/img/p-mda-1.webp 680w" sizes="(max-width: 900px) 38vw, 250px" width="680" height="1500" alt="A customer profile in the Medusa app" class="case-phone" loading="lazy" decoding="async"></div>
-    <div class="case-text">
-      <h3 class="rv">Medusa</h3>
-      <p class="kind rv">a chain of 40+ stores and a franchise, Khabarovsk</p>
-      <p class="rv">The goal: customers collect bonuses in the app and the till applies their discounts by itself. The program now has 54,000 members.</p>
-      <ul class="rv"><li>An iOS app with a widget and Siri, plus Android</li><li>A Telegram Mini App and a web version</li><li>Personal discounts from CRM straight to the till</li><li>A sales contest for staff with levels and leagues</li></ul>
-      <p class="links rv"><a href="https://mda-medusa.ru" target="_blank" rel="noopener noreferrer">mda-medusa.ru<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a href="https://app.mda-platform.top" target="_blank" rel="noopener noreferrer">The app<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a href="/portfolio/en/#case-mda">Full case study<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-    </div>
-  </article>
+  </div>
 </section>
 
-<section class="field ember" id="results">
+<section class="extra" id="more">
+  <div class="wrap"><h2 class="h3 rv">And a few more</h2>
+  <ul><li class="rv"><a href="https://rootdesk.mda-platform.top/" target="_blank" rel="noopener noreferrer"><b>RootDesk</b><span>Support requests from every channel in one window</span></a></li><li class="rv"><a href="https://github.com/sysrootix/check-usage" target="_blank" rel="noopener noreferrer"><b>CheckUsage</b><span>AI tool limits in the Mac menu bar</span></a></li><li class="rv"><a href="https://sysrootix.github.io/polchisha/" target="_blank" rel="noopener noreferrer"><b>Polchishcha</b><span>A 3D browser game: twenty minutes against the horde</span></a></li><li class="rv"><a href="https://sysrootix.watch/" target="_blank" rel="noopener noreferrer"><b>sysrootix.watch</b><span>A personal cinema with watch parties</span></a></li><li class="rv"><a href="/game.html" data-ev="game-open"><b>katana.exe</b><span>A 3D game on this site: slice bugs, don't hit prod</span></a></li></ul></div>
+</section>
+
+<section class="results" id="results">
   <div class="wrap">
     <h2 class="h2 rv">What the stores got from it</h2>
-    <dl class="nums"><div class="rv"><dt><b>×4</b> store pickups booked online</dt><dd>From 21 to 87 in a month. A paid agency handled SEO before that.</dd></div><div class="rv"><dt><b>+300</b> receipts a day came back</dt><dd>The data showed why sales were slipping: regulars had stopped getting a free extra.</dd></div><div class="rv"><dt><b>−58%</b> products without a photo</dt><dd>From 419 down to 174. An AI agent found the pictures at the manufacturers.</dd></div></dl>
+    <div class="res-grid">
+      <div class="res-main rv">
+        <div><p class="num">×4</p><h3>store pickups booked online</h3><p>From 21 to 87 in a month. A paid agency handled SEO before that.</p></div>
+        <div class="bars" aria-hidden="true"><p style="--h:0.241"><b>21</b><i></i><span>before</span></p><p style="--h:1"><b>87</b><i></i><span>after</span></p></div>
+      </div>
+      <div class="res rv"><p class="num">+300</p><h3>receipts a day came back</h3><p>The data showed why sales were slipping: regulars had stopped getting a free extra.</p></div><div class="res rv"><p class="num">−58%</p><h3>products without a photo</h3><p>From 419 down to 174. An AI agent found the pictures at the manufacturers.</p></div>
+    </div>
     <p class="fine rv">Sources: Yandex Metrica, 1C and the site catalogs.</p>
   </div>
 </section>
 
-<section class="field cream" id="services">
+<section class="services" id="services">
+  <div class="wrap"><div class="split"><h2 class="h2 rv">What I can build for you</h2><p class="lead rv">Take one piece or the whole chain. I have already built each of these for working stores.</p></div>
+  <ul class="panels"><li class="rv"><a href="#brief"><img src="/assets/film/phone-1200.webp?v=12577ea7" srcset="/assets/film/phone-1200.webp?v=12577ea7 1200w, /assets/film/phone.webp?v=12577ea7 2400w" sizes="(max-width: 900px) 80vw, 560px" width="2400" height="1351" alt="" loading="lazy" decoding="async" style="--x:50%"><span><b>Mobile app</b><em>Catalog, ordering, bonuses and push. iOS, Android and web from one project.</em></span></a></li><li class="rv"><a href="#brief"><img src="/assets/film/tg-700.webp?v=f8fbd129" srcset="/assets/film/tg-700.webp?v=f8fbd129 700w, /assets/film/tg.webp?v=f8fbd129 1400w" sizes="(max-width: 900px) 80vw, 560px" width="1400" height="1867" alt="" loading="lazy" decoding="async" style="--x:42%"><span><b>Telegram Mini Apps and bots</b><em>A store, a loyalty card or a staff tool inside Telegram, nothing to install.</em></span></a></li><li class="rv"><a href="#brief"><img src="/assets/film/bonus-700.webp?v=43e7918b" srcset="/assets/film/bonus-700.webp?v=43e7918b 700w, /assets/film/bonus.webp?v=43e7918b 1400w" sizes="(max-width: 900px) 80vw, 560px" width="1400" height="1867" alt="" loading="lazy" decoding="async" style="--x:74%"><span><b>Loyalty and CRM</b><em>Bonuses, audiences and campaigns that bring customers back.</em></span></a></li><li class="rv"><a href="#brief"><img src="/assets/film/stock-1200.webp?v=4eb5ced0" srcset="/assets/film/stock-1200.webp?v=4eb5ced0 1200w, /assets/film/stock.webp?v=4eb5ced0 2400w" sizes="(max-width: 900px) 80vw, 560px" width="2400" height="1351" alt="" loading="lazy" decoding="async" style="--x:50%"><span><b>ERP and till integration</b><em>Website, app and till share the same prices, stock and discounts.</em></span></a></li><li class="rv"><a href="#brief"><img src="/assets/film/shop-box-700.webp?v=a23fd20e" srcset="/assets/film/shop-box-700.webp?v=a23fd20e 700w, /assets/film/shop-box.webp?v=a23fd20e 1400w" sizes="(max-width: 900px) 80vw, 560px" width="1400" height="1867" alt="" loading="lazy" decoding="async" style="--x:55%"><span><b>Websites and online stores</b><em>Catalog, pickup, payments and pages people find in search.</em></span></a></li><li class="rv"><a href="#brief"><img src="/assets/film/ai-700.webp?v=7dcf8aa6" srcset="/assets/film/ai-700.webp?v=7dcf8aa6 700w, /assets/film/ai.webp?v=7dcf8aa6 1400w" sizes="(max-width: 900px) 80vw, 560px" width="1400" height="1867" alt="" loading="lazy" decoding="async" style="--x:48%"><span><b>AI agents</b><em>An agent builds an audience, writes a report or fixes the catalog. A person approves anything risky.</em></span></a></li></ul></div>
+</section>
+
+<section class="crew" id="process">
+  <div class="crew-pic"><picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/crew-m.webp?v=8418ab81" width="1080" height="1919"><img src="/assets/film/crew.webp?v=8418ab81" srcset="/assets/film/crew-1200.webp?v=8418ab81 1200w, /assets/film/crew.webp?v=8418ab81 2400w" sizes="100vw" width="2400" height="1351" alt="Four raccoons build a model of the shop on a workbench: one places a jar with tweezers, one looks through a magnifying glass, one holds a blueprint, one types on a laptop" style="object-position:80% 50%" loading="lazy" decoding="async"></picture>
+    <div class="wrap"><h2 class="h1 rv">How one person keeps up with a team</h2><p class="lead rv">A crew of AI agents writes the code my way: one builds, another checks. I work out the problem, design the system and answer for everything that reaches your customers.</p></div>
+  </div>
+  <div class="wrap"><ol class="steps"><li class="rv"><h3>Talk</h3><p>You tell me what gets in the way of sales. I ask questions and say what will help and what can wait.</p></li><li class="rv"><h3>Plan</h3><p>I split the work into stages. Each ends with something you can open and use.</p></li><li class="rv"><h3>Build</h3><p>Agents write code and tests, a separate agent reviews them, I make the hard calls. You see a working version along the way.</p></li><li class="rv"><h3>Launch</h3><p>Releases are automatic. If the check afterwards fails, the system returns to the previous version by itself.</p></li></ol>
+  <p class="rv"><a class="more" href="https://github.com/sysrootix/claude-agent-team" target="_blank" rel="noopener noreferrer">The setup is open on GitHub<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p></div>
+</section>
+
+<section class="brief" id="brief">
   <div class="wrap">
-    <div class="split"><h2 class="h2 rv">What I can build for you</h2><p class="lead rv">Take one piece or the whole chain. I have already built each of these for working stores.</p></div>
-    <ul class="rows"><li class="rv"><a href="#brief" data-ev="service-en"><b>Mobile app</b><span>Catalog, ordering, bonuses and push. iOS, Android and web from one project.</span><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li class="rv"><a href="#brief" data-ev="service-en"><b>Telegram Mini Apps and bots</b><span>A store, a loyalty card or a staff tool inside Telegram, nothing to install.</span><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li class="rv"><a href="#brief" data-ev="service-en"><b>Loyalty and CRM</b><span>Bonuses, audiences and campaigns that bring customers back.</span><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li class="rv"><a href="#brief" data-ev="service-en"><b>ERP and till integration</b><span>Website, app and till share the same prices, stock and discounts.</span><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li class="rv"><a href="#brief" data-ev="service-en"><b>Websites and online stores</b><span>Catalog, pickup, payments and pages people find in search.</span><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li class="rv"><a href="#brief" data-ev="service-en"><b>AI agents</b><span>An agent builds an audience, writes a report or fixes the catalog. A person approves anything risky.</span><svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+    <div class="split"><h2 class="h2 rv">Describe your project in a minute</h2><p class="lead rv">Tap what you need. The message writes itself, you just send it.</p></div>
+    <form class="brief-grid" id="brief-form" data-t="{&quot;hi&quot;:&quot;Hi! I'm writing from your website.&quot;,&quot;need&quot;:&quot;I need&quot;,&quot;have&quot;:&quot;I have&quot;,&quot;when&quot;:&quot;When&quot;,&quot;copied&quot;:&quot;Copied&quot;,&quot;subject&quot;:&quot;Project from sysrootix.com&quot;}">
+      <div class="brief-in rv">
+        <fieldset class="chips" data-key="need"><legend>What you need</legend><label><input type="checkbox" name="need" value="mobile app"><span>mobile app</span></label><label><input type="checkbox" name="need" value="website or store"><span>website or store</span></label><label><input type="checkbox" name="need" value="Telegram Mini App"><span>Telegram Mini App</span></label><label><input type="checkbox" name="need" value="bot"><span>bot</span></label><label><input type="checkbox" name="need" value="loyalty program"><span>loyalty program</span></label><label><input type="checkbox" name="need" value="CRM and campaigns"><span>CRM and campaigns</span></label><label><input type="checkbox" name="need" value="ERP integration"><span>ERP integration</span></label><label><input type="checkbox" name="need" value="AI agent"><span>AI agent</span></label><label><input type="checkbox" name="need" value="SEO"><span>SEO</span></label></fieldset>
+        <fieldset class="chips" data-key="have"><legend>What you have</legend><label><input type="checkbox" name="have" value="ERP"><span>ERP</span></label><label><input type="checkbox" name="have" value="website"><span>website</span></label><label><input type="checkbox" name="have" value="point of sale"><span>point of sale</span></label><label><input type="checkbox" name="have" value="app"><span>app</span></label><label><input type="checkbox" name="have" value="Telegram channel"><span>Telegram channel</span></label><label><input type="checkbox" name="have" value="nothing yet"><span>nothing yet</span></label></fieldset>
+        <fieldset class="chips" data-key="when"><legend>When</legend><label><input type="radio" name="when" value="as soon as possible"><span>as soon as possible</span></label><label><input type="radio" name="when" value="in the next months"><span>in the next months</span></label><label><input type="radio" name="when" value="just looking"><span>just looking</span></label></fieldset>
+        <label class="note"><span>A few words of your own</span><textarea name="note" rows="3" maxlength="600" placeholder="For example: three stores, we want bonuses instead of discounts"></textarea></label>
+      </div>
+      <div class="brief-out rv">
+        <p class="brief-cap">Your message</p>
+        <output class="bubble" id="brief-text" data-empty="Pick at least one option and the text will appear here.">Pick at least one option and the text will appear here.</output>
+        <a class="btn" id="brief-send" href="https://t.me/sysrootix?text=Hi!%20I'm%20writing%20from%20your%20website%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" data-ev="lead-brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.3 3.4 10.9c-1.2.5-1.2 1.1-.2 1.4l4.4 1.4 1.7 5.3c.2.6.4.8 1 .8.5 0 .7-.2 1-.6l2.4-3.3 4.6 3.4c.8.5 1.4.2 1.6-.8L21.7 5.4c.3-1.3-.5-1.9-1-1.1zM8.8 13.6l8.8-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.3-1.9-4.5z"/></svg>Send on Telegram</a>
+        <p class="brief-alt"><button type="button" id="brief-copy" data-ev="lead-brief-copy">Copy the text</button><a id="brief-mail" href="mailto:root@sysrootix.com">Send by email</a></p>
+      </div>
+    </form>
   </div>
-</section>
-
-<section class="brief wrap" id="brief" data-shape="2">
-  <h2 class="h2 rv">Describe your project in a minute</h2>
-  <p class="lead rv">Tap what you need. The message writes itself, you just send it.</p>
-  <form class="brief-grid" id="brief-form" data-t="{&quot;hi&quot;:&quot;Hi! I'm writing from your website.&quot;,&quot;need&quot;:&quot;I need&quot;,&quot;have&quot;:&quot;I have&quot;,&quot;when&quot;:&quot;When&quot;,&quot;copied&quot;:&quot;Copied&quot;,&quot;subject&quot;:&quot;Project from sysrootix.com&quot;}">
-    <div class="brief-in rv">
-      <fieldset class="chips" data-key="need"><legend>What you need</legend><label><input type="checkbox" name="need" value="mobile app"><span>mobile app</span></label><label><input type="checkbox" name="need" value="website or store"><span>website or store</span></label><label><input type="checkbox" name="need" value="Telegram Mini App"><span>Telegram Mini App</span></label><label><input type="checkbox" name="need" value="bot"><span>bot</span></label><label><input type="checkbox" name="need" value="loyalty program"><span>loyalty program</span></label><label><input type="checkbox" name="need" value="CRM and campaigns"><span>CRM and campaigns</span></label><label><input type="checkbox" name="need" value="ERP integration"><span>ERP integration</span></label><label><input type="checkbox" name="need" value="AI agent"><span>AI agent</span></label><label><input type="checkbox" name="need" value="SEO"><span>SEO</span></label></fieldset>
-      <fieldset class="chips" data-key="have"><legend>What you have</legend><label><input type="checkbox" name="have" value="ERP"><span>ERP</span></label><label><input type="checkbox" name="have" value="website"><span>website</span></label><label><input type="checkbox" name="have" value="point of sale"><span>point of sale</span></label><label><input type="checkbox" name="have" value="app"><span>app</span></label><label><input type="checkbox" name="have" value="Telegram channel"><span>Telegram channel</span></label><label><input type="checkbox" name="have" value="nothing yet"><span>nothing yet</span></label></fieldset>
-      <fieldset class="chips" data-key="when"><legend>When</legend><label><input type="radio" name="when" value="as soon as possible"><span>as soon as possible</span></label><label><input type="radio" name="when" value="in the next months"><span>in the next months</span></label><label><input type="radio" name="when" value="just looking"><span>just looking</span></label></fieldset>
-      <label class="note"><span>A few words of your own</span><textarea name="note" rows="3" maxlength="600" placeholder="For example: three stores, we want bonuses instead of discounts"></textarea></label>
-    </div>
-    <div class="brief-out rv">
-      <p class="brief-cap">your message</p>
-      <output class="bubble" id="brief-text" data-empty="Pick at least one option and the text will appear here.">Pick at least one option and the text will appear here.</output>
-      <a class="btn" id="brief-send" href="https://t.me/sysrootix?text=Hi!%20I'm%20writing%20from%20your%20website%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" data-ev="lead-brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.3 3.4 10.9c-1.2.5-1.2 1.1-.2 1.4l4.4 1.4 1.7 5.3c.2.6.4.8 1 .8.5 0 .7-.2 1-.6l2.4-3.3 4.6 3.4c.8.5 1.4.2 1.6-.8L21.7 5.4c.3-1.3-.5-1.9-1-1.1zM8.8 13.6l8.8-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.3-1.9-4.5z"/></svg>Send on Telegram</a>
-      <p class="brief-alt"><button type="button" id="brief-copy" data-ev="lead-brief-copy">Copy the text</button><a id="brief-mail" href="mailto:root@sysrootix.com">or by email</a></p>
-    </div>
-  </form>
-</section>
-
-<section class="process wrap" id="process" data-shape="2">
-  <div class="split"><h2 class="h2 rv">How one person keeps up with a team</h2><p class="lead rv">A crew of AI agents writes the code my way. I work out the problem, design the system and answer for everything that reaches your customers.</p></div>
-  <div class="process-grid">
-    <ol class="steps"><li class="rv"><h3>Talk</h3><p>You tell me what gets in the way of sales. I ask questions and say what will help and what can wait.</p></li><li class="rv"><h3>Plan</h3><p>I split the work into stages. Each ends with something you can open and use.</p></li><li class="rv"><h3>Build</h3><p>Agents write code and tests, a separate agent reviews them, I make the hard calls. You see a working version along the way.</p></li><li class="rv"><h3>Launch</h3><p>Releases are automatic. If the check afterwards fails, the system returns to the previous version by itself.</p></li></ol>
-    <figure class="log rv" data-ui><figcaption>one task from brief to launch</figcaption><pre><span><b>$ </b>task: bonuses expire for inactive customers</span><span><b>plan</b>3 steps, one transaction, rollback thought through</span><span><b>tests</b>written before the code</span><span><b>code</b>done, all tests green</span><span><b>review</b>one remark, fixed</span><span><b>launch</b>post-release check passed</span></pre><a href="https://github.com/sysrootix/claude-agent-team" target="_blank" rel="noopener noreferrer">The setup is open on GitHub<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></a></figure>
-  </div>
-</section>
-
-<section class="own wrap" id="own" data-shape="2">
-  <h2 class="h2 rv">My own products</h2>
-  <div class="own-grid"><a class="own-big rv" href="https://bandito.dev" target="_blank" rel="noopener noreferrer"><img src="/portfolio/img/bandito.webp" srcset="/assets/img/bandito-800.webp 800w, /portfolio/img/bandito.webp 1600w" sizes="(max-width: 900px) 100vw, 680px" width="1600" height="1000" alt="The Bandito website with a raccoon made of particles" loading="lazy" decoding="async"><h3>Bandito<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></h3><p>A crew of AI agents on your computer and server. It keeps working when the laptop is closed.</p></a><a class="own-big rv" href="https://omut.chat" target="_blank" rel="noopener noreferrer"><img src="/portfolio/img/omut.webp" srcset="/assets/img/omut-800.webp 800w, /portfolio/img/omut.webp 1600w" sizes="(max-width: 900px) 100vw, 680px" width="1600" height="1000" alt="The Omut messenger website" loading="lazy" decoding="async"><h3>Omut<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></h3><p>Telegram, WhatsApp and its own chat in one app for iPhone and Mac.</p></a></div>
-  <ul class="own-more"><li class="rv"><a href="https://rootdesk.mda-platform.top/" target="_blank" rel="noopener noreferrer"><b>RootDesk<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></b><span>Support requests from every channel in one window</span></a></li><li class="rv"><a href="https://github.com/sysrootix/check-usage" target="_blank" rel="noopener noreferrer"><b>CheckUsage<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></b><span>AI tool limits in the Mac menu bar</span></a></li><li class="rv"><a href="https://sysrootix.github.io/polchisha/" target="_blank" rel="noopener noreferrer"><b>Polchishcha<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></b><span>A 3D browser game: twenty minutes against the horde</span></a></li><li class="rv"><a href="https://sysrootix.watch/" target="_blank" rel="noopener noreferrer"><b>sysrootix.watch<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M7 17 17 7M9 7h8v8"/></svg></b><span>A personal cinema with watch parties</span></a></li></ul>
 </section>
 
 <section class="faq wrap" id="faq">
@@ -143,39 +185,28 @@
 <details class="rv"><summary>What do I keep afterwards?</summary><p>A repository with the code, automatic releases and a description of how it all works. Another developer can carry on.</p></details></div>
 </section>
 
-<section class="play wrap" id="play" data-shape="3">
-  <h2 class="h2 rv">Slice a few bugs while you think</h2>
-  <p class="lead rv">katana.exe is my 3D game, right in the browser. Cut with a mouse or a finger and don't hit prod: there's only one.</p>
-  <p class="cta rv"><a class="btn btn-line" href="/game.html" data-ev="game-open">Play<svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="best" id="best" hidden>your best <b></b></span></p>
-</section>
-
-<section class="contact wrap" id="contact" data-shape="4">
-  <h2 class="h2 rv">Tell me what you need</h2>
-  <p class="lead rv">I reply the same day, 10:00 to 23:00 in Khabarovsk (UTC+10). A couple of sentences is enough, I'll ask the rest.</p>
-  <div class="cta rv"><a class="btn" href="https://t.me/sysrootix?text=Hi!%20I'm%20writing%20from%20your%20website%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.3 3.4 10.9c-1.2.5-1.2 1.1-.2 1.4l4.4 1.4 1.7 5.3c.2.6.4.8 1 .8.5 0 .7-.2 1-.6l2.4-3.3 4.6 3.4c.8.5 1.4.2 1.6-.8L21.7 5.4c.3-1.3-.5-1.9-1-1.1zM8.8 13.6l8.8-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.3-1.9-4.5z"/></svg>Message on Telegram</a></div>
-  <p class="mail rv"><a href="mailto:root@sysrootix.com">root@sysrootix.com</a><button type="button" class="copy" data-copy="root@sysrootix.com" data-ev="copy-email">copy the address</button></p>
+<section class="dawn" id="contact">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/dawn-m.webp?v=2ec9a549" width="1080" height="1919"><img src="/assets/film/dawn.webp?v=2ec9a549" srcset="/assets/film/dawn-1200.webp?v=2ec9a549 1200w, /assets/film/dawn.webp?v=2ec9a549 2400w" sizes="100vw" width="2400" height="1351" alt="The same shop at sunrise, its door open" style="object-position:70% 50%" loading="lazy" decoding="async"></picture>
+  <div class="wrap">
+    <h2 class="h1 rv">Tell me about your store</h2>
+    <p class="lead rv">I reply the same day, 10:00 to 23:00 in Khabarovsk (UTC+10). A couple of sentences is enough, I'll ask the rest.</p>
+    <p class="now" id="now" data-on="online now" data-off="back at 10:00" data-city="in Khabarovsk (UTC+10)" hidden></p>
+    <div class="cta rv"><a class="btn btn-ink" href="https://t.me/sysrootix?text=Hi!%20I'm%20writing%20from%20your%20website%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.3 3.4 10.9c-1.2.5-1.2 1.1-.2 1.4l4.4 1.4 1.7 5.3c.2.6.4.8 1 .8.5 0 .7-.2 1-.6l2.4-3.3 4.6 3.4c.8.5 1.4.2 1.6-.8L21.7 5.4c.3-1.3-.5-1.9-1-1.1zM8.8 13.6l8.8-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.3-1.9-4.5z"/></svg>Message on Telegram</a><p class="mail"><a href="mailto:root@sysrootix.com">root@sysrootix.com</a><button type="button" data-copy="root@sysrootix.com" data-ev="copy-email">Copy the address</button></p></div>
+  </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">
-    <p class="foot-name" aria-hidden="true">sysrootix</p>
     
-    <nav aria-label="read"><h2>read</h2><a href="/portfolio/en/">Portfolio</a><a href="/portfolio/resume-en.pdf">Résumé PDF</a><a href="/public/stock-allocation-lab/en/">Rust vs Rattle: an honest benchmark</a><a href="/portfolio/en/#results">Results in numbers</a></nav>
+    <nav aria-label="Read"><h2>Read</h2><a href="/portfolio/en/">Portfolio</a><a href="/portfolio/resume-en.pdf">Résumé PDF</a><a href="/public/stock-allocation-lab/en/">Rust vs Rattle: an honest benchmark</a><a href="/portfolio/en/#results">Results in numbers</a></nav>
     <nav aria-label="sysrootix"><h2>sysrootix</h2><a href="https://t.me/sysrootix" target="_blank" rel="me noopener">Telegram</a><a href="https://github.com/sysrootix" target="_blank" rel="me noopener">GitHub</a><a href="https://x.com/sysrootix" target="_blank" rel="me noopener">X</a><a href="https://youtube.com/@sysrootix" target="_blank" rel="me noopener">YouTube</a><a href="/support/">Support</a></nav>
-    <p class="foot-note">Khabarovsk. Visits are counted without cookies or personal data. <span class="fine">press ~ for a terminal</span></p>
+    <p class="foot-note">Khabarovsk. Visits are counted without cookies or personal data.</p>
   </div>
+  <p class="foot-name" aria-hidden="true">sysrootix</p>
 </footer>
-<div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
-  <div class="term-win">
-    <div class="term-bar"><span>root@sysrootix: ~</span><button type="button" class="term-x" id="term-x" aria-label="close">×</button></div>
-    <div class="term-out" id="term-out"></div>
-    <form class="term-line" id="term-form" autocomplete="off"><label for="term-in">root@sysrootix:~#</label><input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="send"></form>
-  </div>
-</div>
 <div class="toast" role="status" aria-live="polite"></div>
-<audio id="ambient" src="/assets/ambient.mp3?v=5" loop preload="none"></audio>
 <script defer src="/stats.js?v=ff752619"></script>
-<script defer src="/site.js?v=82f66c1d"></script>
-<script defer src="/terminal.js?v=3ecba84b"></script>
+<script defer src="/film.js?v=b464785f"></script>
+<script defer src="/site.js?v=25210639"></script>
 </body>
 </html>

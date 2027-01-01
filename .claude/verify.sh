@@ -3,5 +3,5 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 node tools/build.mjs --check
-for f in site.js stats.js terminal.js; do node --check "$f"; done
+for f in film.js site.js stats.js; do node --check "$f"; done
 node tools/check.mjs

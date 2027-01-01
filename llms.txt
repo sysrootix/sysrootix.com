@@ -17,7 +17,7 @@
 - [Портфолио с разбором проектов](https://sysrootix.com/portfolio/): 5LB, Medusa, результаты в цифрах, схема систем
 - [Portfolio in English](https://sysrootix.com/portfolio/en/)
 - [English home page](https://sysrootix.com/en/)
-- [Bandito](https://bandito.dev): команда ИИ-агентов на своём компьютере и сервере
+- [Bandito](https://bandito.dev): общая память для Claude, Codex и Cursor, хранится на своём компьютере
 - [Omut](https://omut.chat): Telegram, WhatsApp и свой чат в одном приложении
 
 ## Статьи

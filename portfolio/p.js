@@ -24,21 +24,6 @@
   }, { threshold: 0.6 });
   if (cu && !reduce) document.querySelectorAll("[data-count]").forEach((el) => cu.observe(el));
 
-  // Terminal: lines appear one by one while visible, then loop.
-  const log = document.querySelector(".term-log");
-  if (log) {
-    const lines = [...log.children];
-    if (reduce) lines.forEach((l) => l.classList.add("on"));
-    else {
-      let i = 0, timer = 0;
-      const step = () => {
-        if (i < lines.length) { lines[i++].classList.add("on"); timer = setTimeout(step, 650); }
-        else timer = setTimeout(() => { lines.forEach((l) => l.classList.remove("on")); i = 0; timer = setTimeout(step, 600); }, 4000);
-      };
-      const to = io((es) => { for (const e of es) { clearTimeout(timer); if (e.isIntersecting) step(); } }, { threshold: 0.4 });
-      to ? to.observe(log) : lines.forEach((l) => l.classList.add("on"));
-    }
-  }
 
   // Top nav: highlight the section in the middle of the viewport.
   const links = new Map([...document.querySelectorAll('.nav > a[href^="#"]')].map((a) => [a.getAttribute("href").slice(1), a]));

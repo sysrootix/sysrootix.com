@@ -19,7 +19,7 @@ Personal portfolio of **sysrootix**. Static site on GitHub Pages (`CNAME` → sy
 | Medusa | client, store chain: loyalty, in-store booking, Mini App, admin, app, landings | Node, React, Postgres, Swift/Expo | https://mda-medusa.ru (app: https://app.mda-platform.top) |
 | RootDesk | shared inbox: all request channels into one card; internal tool first (Medusa contour), SaaS later; own card on the site | Rust, Postgres, Redis, Next.js, Docker, nginx | https://rootdesk.mda-platform.top/ |
 | sysrootix.watch | own personal cinema: catalog, players, friends, watch parties, bot | React 19, Vite, Rust/axum, Postgres, PWA | https://sysrootix.watch |
-| Bandito | own product: a crew of AI agents on your computer and server | Rust, Swift | https://bandito.dev |
+| Bandito | own product: one shared memory for Claude, Codex and Cursor, kept on your own computer (text checked against bandito.dev, 01.2027) | Rust, Swift | https://bandito.dev |
 | Omut | own messenger: Telegram, WhatsApp and its own chat in one app | Swift, Rust | https://omut.chat |
 | CheckUsage | macOS menu bar: remaining limits of installed AI tools | Swift 6 | https://github.com/sysrootix/check-usage |
 | Полчища | 3D survivors in the browser, 20-minute run | three.js, single HTML, PWA | https://sysrootix.github.io/polchisha/ |
@@ -34,7 +34,7 @@ Don't publish client-internal numbers, client contacts, server addresses or anyt
 - Rebuild the PDF after editing `resume.html` (must stay one A4 page): `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=$PWD/resume.pdf "file://$PWD/resume.html"` from `portfolio/`.
 - Phone mockups `img/hero-*.webp`, `img/p-*.webp` are renders of the three.js iPhone from `~/promo-kit/template/render/scene/phone3d.js` with real app screens (transparent webp). Only clean screens: no products without photos, no placeholder pictures, no card numbers/QR, status bar drawn when the screenshot has none.
 - Company numbers on the page were approved by the owner on 02.11.2026. Never publish the absolute check counts (the 1 010 → 857 drop); only "+300 чеков в день".
-- Page design (06.11.2026, v3): black + cream, fonts Unbounded / Onest / JetBrains Mono from `assets/fonts/fonts.css`, lowercase UI, gradient titles, the same particle sigil (`../scene.js` on `<canvas id="scene">`, sections carry `data-shape`, scene.js sets `html[data-sec]` accents). Built for reading: 17px body, labels ≥13px, fixed top bar with labelled section links (`.nav`, a full-screen menu under 860px), hero phones (`img/hero-*.webp`). Case studies (`.case`) = task → what I built → numbers, live links, and a screenshot viewer (tabs app / site, `[data-zoom]` opens the `<dialog class="lb">` lightbox); site shots in `img/site-*.webp`, `img/web-mda.webp`. Results are a ledger of rows. `/portfolio/en/` mirrors the Russian markup one to one. Real screens only; check at 1440, 768 and 390 before showing.
+- Look (01.01.2027): `portfolio/film.css` is a skin over `p.css` (layout stays in `p.css`): night background, Onest only, the raccoon crew picture as the first screen. Case studies (`.case`) = task → what I built → numbers, live links, a screenshot viewer (`[data-zoom]` opens the `<dialog class="lb">` lightbox). `/portfolio/en/` mirrors the Russian markup one to one. Real screens only; check at 1440, 768 and 390.
 
 ## Site structure
 
@@ -42,7 +42,9 @@ Don't publish client-internal numbers, client contacts, server addresses or anyt
 - `content/home.mjs` (ru + en texts, wallets), `content/services.mjs` (service pages) → `node tools/build.mjs` → `index.html`, `en/`, `services/*/`, `support/`, `404.html`, `sitemap.xml`, `llms.txt`, `robots.txt`. **Never edit the generated files by hand.** `?v=` for css/js is a content hash, set by the build. Change `updated` in `home.mjs` when texts change (sitemap `lastmod`).
 - Hand-written pages: `portfolio/`, `game.html`, `public/*`. A new page: add it to `urls` in `tools/build.mjs`, include `/stats.js`, a canonical and a description.
 - `bash .claude/verify.sh`: build is fresh, links, anchors, titles, JSON-LD. CI (`.github/workflows/site.yml`) runs it on PRs; after merge it also sends the sitemap to IndexNow (Yandex, Bing).
-- `site.js`: menu, reveals, brief builder, music, "online now". `terminal.js`: `~` terminal; keep its `projects` in sync. `scene.js`: three.js particles, `data-hero="right"` puts the sigil behind the phones, portfolio keeps it centred. Both `site.js` and the scene load after the content.
+- `film.js`: `window.Film(canvas)`, a WebGL2 renderer that moves a camera inside a still picture by its depth map. `site.js`: the scroll flight (`[data-flight]`, four shots: shop, till, stock, phone), the work switcher (`[data-reel]`, `/#medusa` opens that work), menu, reveals, brief builder, "online now".
+- `.is-live` on the flight is set at once, so its height never changes after load and anchors stay put; `.has-film` comes when the first picture with depth is ready. No WebGL2, no JS, `saveData` or reduced motion: four still shots in a row.
+- `assets/film/<name>.webp` (2400 wide), `-1200`, `-m` (portrait crop for phones), `-d` and `-m-d` (depth, white is near). A new shot needs all five (`phone-off` is the same frame as `phone`, so it shares its depth). Pictures are generated with Codex image generation, upscaled with Real-ESRGAN, depth comes from Depth Anything V2. App screens inside the pictures are real screenshots, never generated.
 - Social covers `assets/og/*.png` (1200×630): one per service slug plus `home`, `home-en`. A new service needs its own cover and an 800/420 px copy of its pictures in `assets/img/`.
 
 ## Copy rules
@@ -53,15 +55,17 @@ Don't publish client-internal numbers, client contacts, server addresses or anyt
 
 ## Analytics
 
-Own Umami at https://stats.sysrootix.com (server card in the owner's brain, `sites/notes/analytics.md`). `stats.js` is on every page, no cookies. Events: `lead-telegram`, `lead-email`, `lead-brief`, `lead-brief-copy`, `copy-email`, `brief-start`, `resume-pdf`, `open-link`, `section`, `faq-open`, `game-open`. Everything that counts as a contact starts with `lead-`. The mirror ebal.cc is counted too. Don't count yourself: open `/?me=1` once.
+Own Umami at https://stats.sysrootix.com (server card in the owner's brain, `sites/notes/analytics.md`). `stats.js` is on every page, no cookies. Events: `lead-telegram`, `lead-email`, `lead-brief`, `lead-brief-copy`, `copy-email`, `brief-start`, `resume-pdf`, `open-link`, `section`, `faq-open`, `game-open`, `flight` (shot reached), `work-open`. Everything that counts as a contact starts with `lead-`. The mirror ebal.cc is counted too. Don't count yourself: open `/?me=1` once.
 
 ## Performance rules
 
-- No CSS custom properties on `<html>` per scroll event; scroll work is one rAF and writes only to the elements that react.
-- No `getBoundingClientRect` in scroll handlers. No `backdrop-filter` or animated blur above the WebGL canvas.
-- three.js, the katana video and music never block the first screen; music starts only from the button.
-- `scene.js` lowers pixel ratio, then particle count, when frames exceed ~22 ms.
+- The first screen is a plain `<picture>`; WebGL starts after `load` and only draws while its block is on screen and something moves.
+- No CSS custom properties on `<html>` per scroll event; scroll work is one rAF.
+- No `backdrop-filter` or animated blur above the WebGL canvas.
+- `vendor/three` and `assets/ambient.mp3` are used by `game.html` only.
 
 ## Style
 
-Black, cream `#f3f0e8` and one accent, ember `#ff4a3d`. Full-width ember and cream fields are cut at an angle like a katana slash (`.field`, `--cut`). Unbounded for headings, Onest for text (it has Cyrillic, Space Grotesk does not), JetBrains Mono only for the terminal and code; all self-hosted in `assets/fonts` (OFL). Square corners, no gradients, no cards with icons, no small labels above headings. Menu and footer labels are lowercase, headings and text use normal case. Check 390, 768 and 1440 px and `prefers-reduced-motion`.
+A short film, not a landing template. One shop on the Amur: evening on the first screen, the same shop at dawn in the last one. The owner rejected the black, cream and ember version with slanted fields and Unbounded headings (01.01.2027): do not bring it back.
+
+Onest everywhere. Night `#070c1f`, deep `#0e1736`, ink `#0a1026`, paper `#eef1f8`, dusk `#ff4d6a`, blue `#2f6bff`. Pill buttons, white on dark and ink on light. Big real pictures carry the page; text stays short and never covers a face or a product. No gradients as decoration, no icon cards, no small labels above headings, normal case. Check 1440, 1366×640, 768, 390, 360, a phone held sideways, and `prefers-reduced-motion`.
