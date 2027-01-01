@@ -23,6 +23,16 @@ const ICON = {
   sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path class="line on" d="M16 9.5a4.5 4.5 0 0 1 0 5M18.4 7a8 8 0 0 1 0 10"/><path class="line off" d="m16 9.5 5 5m0-5-5 5"/></svg>',
   star: '<svg viewBox="0 0 100 100" aria-hidden="true" class="mark"><circle cx="50" cy="50" r="46"/><path d="M50 90 26.489 17.639 88.042 62.361H11.958L73.511 17.639z"/></svg>',
 };
+// Кадры из assets/film: ширина большого файла, высота; -m — вертикальный кадр для телефона.
+const fv = (name) => createHash("sha1").update(readFileSync(join(root, `assets/film/${name}.webp`))).digest("hex").slice(0, 8);
+const film = (name, alt, { eager = false, sizes = "100vw", at = "" } = {}) => `<picture><source media="(max-aspect-ratio: 4/5)" srcset="/assets/film/${name}-m.webp?v=${fv(name)}" width="1080" height="1919"><img src="/assets/film/${name}.webp?v=${fv(name)}" srcset="/assets/film/${name}-1200.webp?v=${fv(name)} 1200w, /assets/film/${name}.webp?v=${fv(name)} 2400w" sizes="${sizes}" width="2400" height="1351" alt="${esc(alt)}"${at ? ` style="object-position:${at.split(",").map((x) => `${Math.round(x * 100)}%`).join(" ")}"` : ""} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+// Картинки услуг: [файл, вертикальная ли].
+const PIC = { "mobile-app": "phone", "telegram-mini-app": "tg", "loyalty-crm": "bonus", "1c-integration": "stock", "online-store": "shop-box", "ai-agents": "ai" };
+const TALL = new Set(["tg", "bonus", "shop-box", "ai"]);
+const servicePic = (slug, sizes, eager = false) => {
+  const n = PIC[slug], tall = TALL.has(n), [s, b, w, h] = tall ? ["-700", "", 1400, 1867] : ["-1200", "", 2400, 1351];
+  return `<img src="/assets/film/${n}${s}.webp?v=${fv(n)}" srcset="/assets/film/${n}${s}.webp?v=${fv(n)} ${tall ? 700 : 1200}w, /assets/film/${n}${b}.webp?v=${fv(n)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="--x:${{ tg: 42, bonus: 74, "shop-box": 55, ai: 48 }[n] || 50}%">`;
+};
 const SIZE = { "hero-lb": [936, 1800], "hero-mda": [927, 1800], "p-lb-1": [680, 1500], "p-lb-2": [755, 1500], "p-lb-3": [680, 1500], "p-mda-1": [680, 1500], "p-mda-2": [755, 1500], "p-mda-3": [680, 1500] };
 const img = (name, alt, { sizes = "100vw", eager = false, cls = "" } = {}) => {
   const [w, h] = SIZE[name] || (name === "bandito" || name === "omut" ? [1600, 1000] : [1440, 900]);
@@ -48,8 +58,7 @@ function page({ L, path, title, description, og, alternates = [], body, graph, c
 <!-- Собрано tools/build.mjs из content/. Руками не править. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#070c1f">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots || "index, follow, max-image-preview:large, max-snippet:-1"}">
@@ -68,7 +77,6 @@ ${alternates.map(([lang, href]) => `<link rel="alternate" hreflang="${lang}" hre
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch.png">
-<link rel="preload" href="/assets/fonts/unbounded-${L === home.en ? "latin" : "cyrillic"}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/onest-${L === home.en ? "latin" : "cyrillic"}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${v("site.css")}">
 <script>document.documentElement.classList.add("js")</script>
@@ -76,19 +84,14 @@ ${ld(graph)}
 </head>
 <body${cls ? ` class="${cls}"` : ""}>
 <a class="skip" href="#main">${L.skip}</a>
-${scene ? `<video class="blade" muted loop playsinline preload="none" poster="/assets/katana.webp" data-src="/assets/katana.mp4?v=2" aria-hidden="true" tabindex="-1"></video>
-<canvas id="scene" data-hero="right" data-src="${v("scene.js")}" aria-hidden="true"></canvas>` : ""}
 ${header(L, path)}
 <main id="main">
 ${body}
 </main>
 ${footer(L)}
-${terminal(L)}
 <div class="toast" role="status" aria-live="polite"></div>
-<audio id="ambient" src="/assets/ambient.mp3?v=5" loop preload="none"></audio>
 <script defer src="${v("stats.js")}"></script>
-<script defer src="${v("site.js")}"></script>
-<script defer src="${v("terminal.js")}"></script>
+${scene ? `<script defer src="${v("film.js")}"></script>\n` : ""}<script defer src="${v("site.js")}"></script>
 </body>
 </html>
 `;
@@ -99,12 +102,11 @@ function header(L, path) {
   const links = L.nav.map(([href, name]) => `<a href="${href.startsWith("#") ? base + href : href}">${name}</a>`).join("");
   return `<header class="bar" id="bar">
   <a class="logo" href="${L.path}">${ICON.star}<span>sysrootix</span></a>
-  <nav class="bar-nav" id="nav" aria-label="${L.menu}">${links}<a class="nav-lang" href="${L.other}" hreflang="${L.otherLabel}" lang="${L.otherLabel}" aria-label="${L.otherAria}">${L.otherLabel}</a></nav>
+  <nav class="bar-nav" id="nav" aria-label="${L.menu}">${links}</nav>
   <div class="bar-side">
-    <button class="ib" id="sound" type="button" aria-pressed="false" aria-label="${L.sound}" data-ev="sound">${ICON.sound}</button>
-    <button class="ib js-term" type="button" aria-label="${L.term}" data-ev="terminal"><span aria-hidden="true">&gt;_</span></button>
-    <a class="btn btn-s" href="${base}#brief">${L.navCta}</a>
-    <button class="ib burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${L.menu}" data-open="${L.menu}" data-close="${L.close}"><i></i><i></i></button>
+    <a class="lang" href="${L.other}" hreflang="${L.otherLabel}" lang="${L.otherLabel}" aria-label="${L.otherAria}">${L.otherLabel.toUpperCase()}</a>
+    <a class="btn btn-s" href="${tg(L.hello)}" target="_blank" rel="noopener">${L.navCta}</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${L.menu}" data-open="${L.menu}" data-close="${L.close}"><i></i><i></i></button>
   </div>
 </header>`;
 }
@@ -113,122 +115,134 @@ function footer(L) {
   const f = L.foot, ru = L === home.ru;
   return `<footer class="foot">
   <div class="wrap foot-grid">
-    <p class="foot-name" aria-hidden="true">sysrootix</p>
     ${ru ? `<nav aria-label="${f.services}"><h2>${f.services}</h2>${services.map((s) => `<a href="/services/${s.slug}/">${t(s.name)}</a>`).join("")}</nav>` : ""}
     <nav aria-label="${f.read}"><h2>${f.read}</h2><a href="${ru ? "/portfolio/" : "/portfolio/en/"}">${f.cv}</a><a href="${f.pdf[0]}">${f.pdf[1]}</a>${f.articles.map(([h, n]) => `<a href="${h}">${t(n)}</a>`).join("")}</nav>
     <nav aria-label="${f.me}"><h2>${f.me}</h2><a href="https://t.me/sysrootix" target="_blank" rel="me noopener">Telegram</a><a href="https://github.com/sysrootix" target="_blank" rel="me noopener">GitHub</a><a href="https://x.com/sysrootix" target="_blank" rel="me noopener">X</a><a href="https://youtube.com/@sysrootix" target="_blank" rel="me noopener">YouTube</a><a href="/support/">${f.support}</a></nav>
-    <p class="foot-note">${t(f.note)} <span class="fine">${f.hint}</span></p>
+    <p class="foot-note">${t(f.note)}</p>
   </div>
+  <p class="foot-name" aria-hidden="true">sysrootix</p>
 </footer>`;
 }
-
-const terminal = (L) => `<div class="term" id="term" role="dialog" aria-modal="true" aria-label="${L.term}" hidden>
-  <div class="term-win">
-    <div class="term-bar"><span>root@sysrootix: ~</span><button type="button" class="term-x" id="term-x" aria-label="${L.close}">×</button></div>
-    <div class="term-out" id="term-out"></div>
-    <form class="term-line" id="term-form" autocomplete="off"><label for="term-in">root@sysrootix:~#</label><input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="send"></form>
-  </div>
-</div>`;
 
 const faqBlock = (title, faq) => `<section class="faq wrap" id="faq">
   <h2 class="h2 rv">${t(title)}</h2>
   <div class="faq-list">${faq.map(([q, a]) => `<details class="rv"><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join("\n")}</div>
 </section>`;
 
-const contact = (L, hello) => `<section class="contact wrap" id="contact" data-shape="4">
-  <h2 class="h2 rv">${t(L.contactTitle)}</h2>
-  <p class="lead rv">${t(L.contactText)}</p>
-  <div class="cta rv"><a class="btn" href="${tg(hello)}" target="_blank" rel="noopener">${ICON.tg}${L.cta}</a></div>
-  <p class="mail rv"><a href="mailto:root@sysrootix.com">root@sysrootix.com</a><button type="button" class="copy" data-copy="root@sysrootix.com" data-ev="copy-email">${L.copyMail}</button></p>
+const contact = (L, hello) => `<section class="dawn" id="contact">
+  ${film("dawn", L.dawnAlt, { at: ".7,.5" })}
+  <div class="wrap">
+    <h2 class="h1 rv">${t(L.contactTitle)}</h2>
+    <p class="lead rv">${t(L.contactText)}</p>
+    <p class="now" id="now" data-on="${L.online}" data-off="${L.offline}" data-city="${L.city}" hidden></p>
+    <div class="cta rv"><a class="btn btn-ink" href="${tg(hello)}" target="_blank" rel="noopener">${ICON.tg}${L.cta}</a><p class="mail"><a href="mailto:root@sysrootix.com">root@sysrootix.com</a><button type="button" data-copy="root@sysrootix.com" data-ev="copy-email">${L.copyMail}</button></p></div>
+  </div>
 </section>`;
+
+const shotAttrs = (x) => `data-film="${x.film}" data-v="${fv(x.film)}" data-at="${x.at}" data-to="${x.to}"${x.atM ? ` data-at-m="${x.atM}"` : ""}${x.toM ? ` data-to-m="${x.toM}"` : ""}`;
+const panels = (list) => `<ul class="panels">${list.map(([n, d, h, slug]) => `<li class="rv"><a href="${h}">${servicePic(slug, "(max-width: 900px) 80vw, 560px")}<span><b>${t(n)}</b><em>${t(d)}</em></span></a></li>`).join("")}</ul>`;
 
 function homePage(L) {
   const ru = L === home.ru, B = L.brief;
   const chips = (key, [label, list], type) => `<fieldset class="chips" data-key="${key}"><legend>${label}</legend>${list.map((x) => `<label><input type="${type}" name="${key}" value="${esc(x)}"><span>${x}</span></label>`).join("")}</fieldset>`;
-  const list = ru ? services.map((s) => [s.name, s.short, `/services/${s.slug}/`]) : L.services.map(([n, d]) => [n, d, "#brief"]);
-  const body = `<section class="hero" id="top" data-shape="0">
-  <div class="wrap hero-in">
-    <div class="hero-text">
-      <h1>${t(L.h1)}</h1>
-      <p class="lead">${t(L.sub)}</p>
-      <div class="cta"><a class="btn" href="${tg(L.hello)}" target="_blank" rel="noopener">${ICON.tg}${L.cta}</a><a class="btn btn-line" href="#works">${L.cta2}</a></div>
-      <p class="now" id="now" data-on="${L.online}" data-off="${L.offline}" data-city="${L.city}" hidden></p>
+  const order = ["mobile-app", "telegram-mini-app", "loyalty-crm", "1c-integration", "online-store", "ai-agents"];
+  const list = ru ? order.map((g) => services.find((s) => s.slug === g)).map((s) => [s.name, s.short, `/services/${s.slug}/`, s.slug]) : L.services.map(([n, d], i) => [n, d, "#brief", order[i]]);
+  const hero = { film: "shop", at: ".74,.5", to: ".8,.47", atM: ".62,.5", toM: ".77,.31" };
+  const [x4, ...rest] = L.results;
+  const body = `<section class="flight" id="top" data-flight>
+  <div class="flight-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="shot shot-hero" ${shotAttrs(hero)}>
+      ${film("shop", L.heroAlt, { eager: true, at: hero.at })}
+      <div class="copy"><div class="wrap">
+        <h1 class="h1">${t(L.h1)}</h1>
+        <p class="lead">${t(L.sub)}</p>
+        <div class="cta"><a class="btn" href="${tg(L.hello)}" target="_blank" rel="noopener">${ICON.tg}${L.cta}</a><a class="btn btn-line" href="#works">${L.cta2}</a></div>
+      </div></div>
     </div>
-    <div class="hero-phones">${img("hero-mda", L.heroAlt[1], { sizes: "(max-width: 760px) 42vw, 300px", eager: true, cls: "ph-b" })}${img("hero-lb", L.heroAlt[0], { sizes: "(max-width: 760px) 46vw, 330px", eager: true, cls: "ph-a" })}</div>
-    <dl class="facts">${L.facts.map(([n, d]) => `<div><dt>${n}</dt><dd>${t(d)}</dd></div>`).join("")}</dl>
+    ${L.flight.map((x) => `<div class="shot shot-${x.film}" ${shotAttrs(x)}>
+      ${film(x.film, x.alt, { at: x.at })}
+      <div class="copy"><div class="wrap">
+        <h2 class="h1">${t(x.title)}</h2>
+        <p class="lead">${t(x.text)}</p>
+        <p><a class="more" href="${x.link[0]}">${t(x.link[1])}${ICON.arrow}</a></p>
+      </div></div>
+    </div>`).join("\n    ")}
   </div>
 </section>
 
-<section class="works wrap" id="works" data-shape="1">
-  <h2 class="h2 rv">${t(L.worksTitle)}</h2>
-  <p class="lead rv">${t(L.worksLead)}</p>
-  ${L.cases.map((c) => `<article class="case case-${c.id}">
-    <div class="case-pics rv">${img(c.wide[0], c.wide[1], { sizes: "(max-width: 900px) 100vw, 760px", cls: "case-wide" })}${img(c.phone[0], c.phone[1], { sizes: "(max-width: 900px) 38vw, 250px", cls: "case-phone" })}</div>
-    <div class="case-text">
-      <h3 class="rv">${c.name}</h3>
-      <p class="kind rv">${t(c.kind)}</p>
-      <p class="rv">${t(c.text)}</p>
-      <ul class="rv">${c.list.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
-      <p class="links rv">${c.links.map(([h, n]) => `<a href="${h}"${ext(h)}>${n}${h.startsWith("http") ? ICON.out : ICON.arrow}</a>`).join("")}</p>
+<section class="reel" id="works" data-reel aria-label="${L.worksTitle}">
+  <div class="reel-stage">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="reel-title wrap">${L.worksTitle}</h2>
+    ${L.works.map((w, i) => `<article class="slide${i ? "" : " on"}" id="${w.id}" ${shotAttrs({ ...w, toM: ".5,.33" })}>
+      ${film(w.film, w.alt, { at: w.at })}
+      <div class="slide-text wrap">
+        <h3>${w.name}</h3>
+        <p class="lead">${t(w.text)}</p>
+        <p class="links">${w.links.map(([h, n], k) => `<a class="btn btn-m${k ? " btn-line" : ""}" href="${h}"${ext(h)}>${n}${h.startsWith("http") ? ICON.out : ""}</a>`).join("")}</p>
+      </div>
+    </article>`).join("\n    ")}
+    <div class="reel-nav wrap" role="group" aria-label="${L.worksNav}">
+      <div class="reel-tabs">${L.works.map((w, i) => `<button type="button" data-go="${i}" data-ev="reel" aria-pressed="${!i}"><img src="/assets/film/${w.film}-1200.webp?v=${fv(w.film)}" width="1200" height="676" alt="" loading="lazy" decoding="async"><span>${w.name}</span></button>`).join("")}</div>
+      <div class="reel-steps"><button type="button" data-step="-1" data-ev="reel" aria-label="${L.prev}">${ICON.arrow}</button><button type="button" data-step="1" data-ev="reel" aria-label="${L.next}">${ICON.arrow}</button></div>
     </div>
-  </article>`).join("\n  ")}
+  </div>
 </section>
 
-<section class="field ember" id="results">
+<section class="extra" id="more">
+  <div class="wrap"><h2 class="h3 rv">${t(L.moreTitle)}</h2>
+  <ul>${L.more.map(([n, d, h]) => `<li class="rv"><a href="${h}"${ext(h)}${h.includes("game") ? ' data-ev="game-open"' : ""}><b>${n}</b><span>${t(d)}</span></a></li>`).join("")}</ul></div>
+</section>
+
+<section class="results" id="results">
   <div class="wrap">
     <h2 class="h2 rv">${t(L.resultsTitle)}</h2>
-    <dl class="nums">${L.results.map(([n, w, d]) => `<div class="rv"><dt><b>${n}</b> ${t(w)}</dt><dd>${t(d)}</dd></div>`).join("")}</dl>
+    <div class="res-grid">
+      <div class="res-main rv">
+        <div><p class="num">${x4[0]}</p><h3>${t(x4[1])}</h3><p>${t(x4[2])}</p></div>
+        <div class="bars" aria-hidden="true"><p style="--h:${(21 / 87).toFixed(3)}"><b>21</b><i></i><span>${L.bars[0]}</span></p><p style="--h:1"><b>87</b><i></i><span>${L.bars[1]}</span></p></div>
+      </div>
+      ${rest.map(([n, w, d]) => `<div class="res rv"><p class="num">${n}</p><h3>${t(w)}</h3><p>${t(d)}</p></div>`).join("")}
+    </div>
     <p class="fine rv">${t(L.resultsNote)}</p>
   </div>
 </section>
 
-<section class="field cream" id="services">
+<section class="services" id="services">
+  <div class="wrap"><div class="split"><h2 class="h2 rv">${t(L.servicesTitle)}</h2><p class="lead rv">${t(L.servicesLead)}</p></div>
+  ${panels(list)}</div>
+</section>
+
+<section class="crew" id="process">
+  <div class="crew-pic">${film("crew", L.crewAlt, { at: ".8,.5" })}
+    <div class="wrap"><h2 class="h1 rv">${t(L.processTitle)}</h2><p class="lead rv">${t(L.processLead)}</p></div>
+  </div>
+  <div class="wrap"><ol class="steps">${L.steps.map(([n, d]) => `<li class="rv"><h3>${n}</h3><p>${t(d)}</p></li>`).join("")}</ol>
+  <p class="rv"><a class="more" href="${L.logLink[0]}"${ext(L.logLink[0])}>${t(L.logLink[1])}${ICON.out}</a></p></div>
+</section>
+
+<section class="brief" id="brief">
   <div class="wrap">
-    <div class="split"><h2 class="h2 rv">${t(L.servicesTitle)}</h2><p class="lead rv">${t(L.servicesLead)}</p></div>
-    <ul class="rows">${list.map(([n, d, h]) => `<li class="rv"><a href="${h}"${ru ? "" : ' data-ev="service-en"'}><b>${t(n)}</b><span>${t(d)}</span>${ICON.arrow}</a></li>`).join("")}</ul>
+    <div class="split"><h2 class="h2 rv">${t(L.briefTitle)}</h2><p class="lead rv">${t(L.briefLead)}</p></div>
+    <form class="brief-grid" id="brief-form" data-t="${esc(JSON.stringify({ hi: B.hi, need: B.needL, have: B.haveL, when: B.whenL, copied: B.copied, subject: B.mailSubject }))}">
+      <div class="brief-in rv">
+        ${chips("need", B.need, "checkbox")}
+        ${chips("have", B.have, "checkbox")}
+        ${chips("when", B.when, "radio")}
+        <label class="note"><span>${B.note}</span><textarea name="note" rows="3" maxlength="600" placeholder="${esc(B.notePh)}"></textarea></label>
+      </div>
+      <div class="brief-out rv">
+        <p class="brief-cap">${B.preview}</p>
+        <output class="bubble" id="brief-text" data-empty="${esc(B.empty)}">${t(B.empty)}</output>
+        <a class="btn" id="brief-send" href="${tg(L.hello)}" target="_blank" rel="noopener" data-ev="lead-brief">${ICON.tg}${B.send}</a>
+        <p class="brief-alt"><button type="button" id="brief-copy" data-ev="lead-brief-copy">${B.copy}</button><a id="brief-mail" href="mailto:root@sysrootix.com">${B.mail}</a></p>
+      </div>
+    </form>
   </div>
-</section>
-
-<section class="brief wrap" id="brief" data-shape="2">
-  <h2 class="h2 rv">${t(L.briefTitle)}</h2>
-  <p class="lead rv">${t(L.briefLead)}</p>
-  <form class="brief-grid" id="brief-form" data-t="${esc(JSON.stringify({ hi: B.hi, need: B.needL, have: B.haveL, when: B.whenL, copied: B.copied, subject: B.mailSubject }))}">
-    <div class="brief-in rv">
-      ${chips("need", B.need, "checkbox")}
-      ${chips("have", B.have, "checkbox")}
-      ${chips("when", B.when, "radio")}
-      <label class="note"><span>${B.note}</span><textarea name="note" rows="3" maxlength="600" placeholder="${esc(B.notePh)}"></textarea></label>
-    </div>
-    <div class="brief-out rv">
-      <p class="brief-cap">${B.preview}</p>
-      <output class="bubble" id="brief-text" data-empty="${esc(B.empty)}">${t(B.empty)}</output>
-      <a class="btn" id="brief-send" href="${tg(L.hello)}" target="_blank" rel="noopener" data-ev="lead-brief">${ICON.tg}${B.send}</a>
-      <p class="brief-alt"><button type="button" id="brief-copy" data-ev="lead-brief-copy">${B.copy}</button><a id="brief-mail" href="mailto:root@sysrootix.com">${B.mail}</a></p>
-    </div>
-  </form>
-</section>
-
-<section class="process wrap" id="process" data-shape="2">
-  <div class="split"><h2 class="h2 rv">${t(L.processTitle)}</h2><p class="lead rv">${t(L.processLead)}</p></div>
-  <div class="process-grid">
-    <ol class="steps">${L.steps.map(([n, d]) => `<li class="rv"><h3>${n}</h3><p>${t(d)}</p></li>`).join("")}</ol>
-    <figure class="log rv" data-ui><figcaption>${L.log[0]}</figcaption><pre>${L.log.slice(1).map(([a, b]) => `<span><b>${esc(a)}</b>${esc(b)}</span>`).join("")}</pre><a href="${L.logLink[0]}"${ext(L.logLink[0])}>${L.logLink[1]}${ICON.out}</a></figure>
-  </div>
-</section>
-
-<section class="own wrap" id="own" data-shape="2">
-  <h2 class="h2 rv">${L.ownTitle}</h2>
-  <div class="own-grid">${L.own.map((o) => `<a class="own-big rv" href="${o.href}"${ext(o.href)}>${img(o.img[0], o.img[1], { sizes: "(max-width: 900px) 100vw, 680px" })}<h3>${o.name}${ICON.out}</h3><p>${t(o.text)}</p></a>`).join("")}</div>
-  <ul class="own-more">${L.more.map(([n, d, h]) => `<li class="rv"><a href="${h}"${ext(h)}><b>${n}${ICON.out}</b><span>${t(d)}</span></a></li>`).join("")}</ul>
 </section>
 
 ${faqBlock(L.faqTitle, L.faq)}
-
-<section class="play wrap" id="play" data-shape="3">
-  <h2 class="h2 rv">${t(L.playTitle)}</h2>
-  <p class="lead rv">${t(L.playText)}</p>
-  <p class="cta rv"><a class="btn btn-line" href="/game.html" data-ev="game-open">${L.playBtn}${ICON.arrow}</a><span class="best" id="best" hidden>${L.best} <b></b></span></p>
-</section>
 
 ${contact(L, L.hello)}`;
   const url = SITE + L.path;
@@ -250,38 +264,40 @@ function servicePage(s) {
   const L = home.ru, path = `/services/${s.slug}/`, url = SITE + path;
   const hello = `Привет! Пишу с сайта, интересует: ${s.name}.`;
   const wide = s.pics[0][2] === "wide";
-  const body = `<section class="s-hero wrap${wide ? " is-wide" : ""}" id="top">
-  <div class="s-text">
-    <nav class="crumbs" aria-label="Путь"><a href="/">Главная</a> <span aria-hidden="true">/</span> <a href="/services/">Услуги</a></nav>
-    <h1>${t(s.h1)}</h1>
+  const body = `<section class="s-hero" id="top">
+  <div class="s-pic">${servicePic(s.slug, "(max-width: 900px) 100vw, 55vw", true)}</div>
+  <div class="wrap"><div class="s-text">
+    <nav class="crumbs" aria-label="Путь"><a href="/">Главная</a><a href="/services/">Услуги</a></nav>
+    <h1 class="h1">${t(s.h1)}</h1>
     <p class="lead">${t(s.lead)}</p>
     <div class="cta"><a class="btn" href="${tg(hello)}" target="_blank" rel="noopener">${ICON.tg}Обсудить в Telegram</a><a class="btn btn-line" href="#proof">Посмотреть пример</a></div>
-  </div>
-  <div class="s-pics">${s.pics.map(([n, a], i) => img(n, a, { sizes: wide ? "(max-width: 900px) 100vw, 700px" : "(max-width: 900px) 42vw, 270px", eager: i === 0 })).join("")}</div>
+  </div></div>
 </section>
 
-<section class="field cream" id="includes">
+<section class="includes" id="includes">
   <div class="wrap">
     <h2 class="h2 rv">${t(s.includesTitle)}</h2>
     <dl class="inc">${s.includes.map(([n, d]) => `<div class="rv"><dt>${t(n)}</dt><dd>${t(d)}</dd></div>`).join("")}</dl>
   </div>
 </section>
 
-<section class="proof wrap" id="proof">
-  <h2 class="h2 rv">${t(s.proofTitle)}</h2>
-  <div class="proof-text">${s.proof.map((p) => `<p class="rv">${t(p)}</p>`).join("")}<p class="links rv"><a href="${s.proofLink[0]}">${t(s.proofLink[1])}${ICON.arrow}</a></p></div>
+<section class="proof${wide ? " is-wide" : ""}" id="proof">
+  <div class="wrap">
+    <div class="proof-text"><h2 class="h2 rv">${t(s.proofTitle)}</h2>${s.proof.map((p) => `<p class="rv">${t(p)}</p>`).join("")}<p class="rv"><a class="more" href="${s.proofLink[0]}">${t(s.proofLink[1])}${ICON.arrow}</a></p></div>
+    <div class="proof-pics rv">${s.pics.map(([n, a]) => img(n, a, { sizes: wide ? "(max-width: 900px) 100vw, 700px" : "(max-width: 900px) 42vw, 270px" })).join("")}</div>
+  </div>
 </section>
 
-<section class="scope wrap" id="scope">
-  <h2 class="h2 rv">${t(s.scopeTitle)}</h2>
-  <div><ul class="rv">${s.scope.map((x) => `<li>${t(x)}</li>`).join("")}</ul><p class="rv">Ответите на эти вопросы в сообщении, и я разобью задачу на этапы с ценой каждого.</p></div>
+<section class="scope" id="scope">
+  <div class="wrap split"><h2 class="h2 rv">${t(s.scopeTitle)}</h2>
+  <div><ul class="rv">${s.scope.map((x) => `<li>${t(x)}</li>`).join("")}</ul><p class="rv">Ответите на эти вопросы в сообщении, и я разобью задачу на этапы с ценой каждого.</p></div></div>
 </section>
 
 ${faqBlock("Что обычно спрашивают", s.faq)}
 
-<section class="near wrap" id="near">
-  <h2 class="h2 rv">Часто берут вместе</h2>
-  <ul class="rows">${s.related.map((r) => services.find((x) => x.slug === r)).map((r) => `<li class="rv"><a href="/services/${r.slug}/"><b>${t(r.name)}</b><span>${t(r.short)}</span>${ICON.arrow}</a></li>`).join("")}</ul>
+<section class="services near" id="near">
+  <div class="wrap"><h2 class="h2 rv">Часто берут вместе</h2>
+  ${panels(s.related.map((r) => services.find((x) => x.slug === r)).map((r) => [r.name, r.short, `/services/${r.slug}/`, r.slug]))}</div>
 </section>
 
 ${contact(L, hello)}`;
@@ -294,14 +310,12 @@ ${contact(L, hello)}`;
   });
 }
 
+const plainHero = (h1, lead, more = "", crumb = false) => `<section class="p-hero" id="top"><div class="wrap">${crumb ? '<nav class="crumbs" aria-label="Путь"><a href="/">Главная</a></nav>' : ""}<h1 class="h1">${t(h1)}</h1><p class="lead">${t(lead)}</p>${more}</div></section>`;
+
 function servicesIndex() {
   const L = home.ru, path = "/services/";
-  const body = `<section class="s-hero s-list wrap" id="top">
-  <div class="s-text"><nav class="crumbs" aria-label="Путь"><a href="/">Главная</a></nav>
-  <h1>Услуги для магазинов и сервисов</h1>
-  <p class="lead">${t("Приложение, Telegram, бонусы, 1С, сайт и ИИ-агенты. Можно начать с одного и потом соединить в общую систему.")}</p></div>
-</section>
-<section class="field cream" id="services"><div class="wrap"><h2 class="sr">Список услуг</h2><ul class="rows">${services.map((s) => `<li class="rv"><a href="/services/${s.slug}/"><b>${t(s.name)}</b><span>${t(s.short)}</span>${ICON.arrow}</a></li>`).join("")}</ul></div></section>
+  const body = `${plainHero("Услуги для магазинов и сервисов", "Приложение, Telegram, бонусы, 1С, сайт и ИИ-агенты. Можно начать с одного и потом соединить в общую систему.", "", true)}
+<section class="services on-night" id="services"><div class="wrap"><h2 class="sr">Список услуг</h2>${panels(services.map((s) => [s.name, s.short, `/services/${s.slug}/`, s.slug]))}</div></section>
 ${contact(L, L.hello)}`;
   return page({
     L, path, title: "Услуги: приложения, боты, CRM, 1С, сайты | sysrootix", description: "Разработка для магазинов и сервисов: мобильные приложения, Telegram Mini App, программы лояльности и CRM, интеграция с 1С, сайты с SEO, ИИ-агенты.",
@@ -312,17 +326,16 @@ ${contact(L, L.hello)}`;
 
 function supportPage() {
   const L = home.ru;
-  const body = `<section class="s-hero s-list wrap" id="top"><div class="s-text"><h1>Поддержать проекты</h1>
-  <p class="lead">${t("Игры и открытые программы бесплатны. Если что-то пригодилось, можно прислать крипту. Support my free projects with crypto.")}</p></div></section>
-<section class="wrap pay" id="wallets"><h2 class="sr">Адреса кошельков</h2><ul>${wallets.map(([n, a, q]) => `<li><img src="/assets/qr/${q}.svg" width="132" height="132" alt="QR-код: ${n}" loading="lazy"><div><h3>${n}</h3><code>${a}</code><button type="button" class="copy" data-copy="${a}" data-ev="copy-wallet">скопировать</button></div></li>`).join("")}</ul></section>`;
+  const body = `${plainHero("Поддержать проекты", "Игры и открытые программы бесплатны. Если что-то пригодилось, можно прислать крипту. Support my free projects with crypto.")}
+<section class="pay" id="wallets"><div class="wrap"><h2 class="sr">Адреса кошельков</h2><ul>${wallets.map(([n, a, q]) => `<li><img src="/assets/qr/${q}.svg" width="132" height="132" alt="QR-код: ${n}" loading="lazy"><div><h3>${n}</h3><p class="addr">${a}</p><button type="button" data-copy="${a}" data-ev="copy-wallet">Скопировать</button></div></li>`).join("")}</ul></div></section>`;
   return page({ L, path: "/support/", title: "Поддержать проекты | sysrootix", description: "Адреса кошельков для поддержки бесплатных игр и открытых программ sysrootix.", og: "home", body, cls: "inner", robots: "noindex, follow", graph: [person(L)] });
 }
 
 function notFound() {
   const L = home.ru;
-  const body = `<section class="s-hero s-list wrap" id="top"><div class="s-text"><h1>Такой страницы нет</h1>
+  const body = `<section class="s-hero" id="top"><div class="s-pic">${film("crew", L.crewAlt, { eager: true, at: ".8,.5", sizes: "(max-width: 900px) 100vw, 55vw" })}</div><div class="wrap"><div class="s-text"><h1 class="h1">Такой страницы нет</h1>
   <p class="lead">${t("Ссылка устарела или в адресе опечатка. Page not found.")}</p>
-  <div class="cta"><a class="btn" href="/">На главную</a><a class="btn btn-line" href="/game.html">Разрубить баг</a></div></div></section>`;
+  <div class="cta"><a class="btn" href="/">На главную</a><a class="btn btn-line" href="/game.html">Разрубить баг</a></div></div></div></section>`;
   return page({ L, path: "/404.html", title: "Страницы нет | sysrootix", description: "Такой страницы нет.", og: "home", body, cls: "inner", robots: "noindex", graph: [person(L)] });
 }
 
@@ -349,7 +362,7 @@ ${services.map((s) => `- [${s.name}](${SITE}/services/${s.slug}/): ${s.short}`).
 - [Портфолио с разбором проектов](${SITE}/portfolio/): 5LB, Medusa, результаты в цифрах, схема систем
 - [Portfolio in English](${SITE}/portfolio/en/)
 - [English home page](${SITE}/en/)
-- [Bandito](https://bandito.dev): команда ИИ-агентов на своём компьютере и сервере
+- [Bandito](https://bandito.dev): общая память для Claude, Codex и Cursor, хранится на своём компьютере
 - [Omut](https://omut.chat): Telegram, WhatsApp и свой чат в одном приложении
 
 ## Статьи

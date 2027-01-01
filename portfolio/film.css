@@ -1,0 +1,51 @@
+/* Оформление портфолио в одном виде с главной: ночь, Onest, кадр с бригадой. Раскладка остаётся в p.css. */
+:root { --bg: #050407; --fg: #fff; --soft: rgba(255, 255, 255, 0.88); --muted: rgba(255, 255, 255, 0.72); --faint: rgba(255, 255, 255, 0.5); --line: transparent; --glow: transparent;
+  --display: "Onest", system-ui, sans-serif; --mono: "Onest", system-ui, sans-serif; --accent: #ffb866; --accent-soft: rgba(255, 184, 102, 0.4); --panel: #12141f; --panel-2: #1f2231; --w: 1380px; --gut: clamp(20px, 4vw, 64px); --bar: 76px; }
+.title, .sub, .hname, .case-name, .own-name, .fact b, .nums b, .offers h3, .row .v, .more-fig b, .more h4 { font-weight: 600 !important; letter-spacing: -0.045em !important; text-transform: none !important; text-shadow: none !important; }
+.title { background: none; color: var(--fg); font-size: clamp(2.2rem, 4.5vw, 4.6rem); line-height: 1; }
+.title-xl { font-size: clamp(2.6rem, 7vw, 7rem); }
+.title, .sub, .label, .role, .when, .open, .chip, .nav a, .btn span, .steps b, .tier-name, .stack dt, .vtabs button, .vhint, .case-tag, .foot > span, .contacts span, .own-go { letter-spacing: -0.015em !important; text-transform: none !important; }
+.title::first-letter, .sub::first-letter, .label::first-letter, .role::first-letter, .when::first-letter, .tier-name::first-letter, .case-tag::first-letter, .vhint::first-letter, .stack dt::first-letter, .own-go::first-letter, .vtabs button::first-letter, .offers h3::first-letter, .nums span::first-letter, .fact span::first-letter { text-transform: uppercase; }
+.nav a, .btn span, .contacts span, .what b { display: inline-block; }
+.nav a::first-letter, .btn:not(.btn-sm) span::first-letter, .contacts span::first-letter, .what b::first-letter { text-transform: uppercase; }
+.hname .w > span:first-child { text-transform: uppercase; }
+.title { letter-spacing: -0.045em !important; } .label { font-weight: 600; font-size: 1.0625rem; color: var(--fg); }
+
+.bar, .scrolled .bar, .menu-open .bar { border: 0; padding-inline: var(--gut); } .scrolled .bar { background: var(--bg); }
+.home, .chip, .home:hover, .chip:hover { background: none; border: 0; color: var(--fg); font-size: 1.0625rem; font-weight: 500; }
+.home { font-weight: 600; font-size: 1.3rem; letter-spacing: -0.04em; padding: 0; } .home img { width: 27px; height: 27px; opacity: 1; }
+.chip-pdf, .chip-pdf:hover { background: #fff; color: #0a1026; border-radius: 99px; padding: 0 20px; height: 44px; font-weight: 600; }
+.nav a { font-size: 1.0625rem; font-weight: 500; color: var(--fg); } .nav > a::after { height: 2px; }
+.progress { display: none; }
+
+.hero { align-items: flex-start; text-align: left; padding-inline: max(var(--gut), calc(50vw - var(--w) / 2)); isolation: isolate; overflow: hidden; }
+.hero-pic { position: absolute; inset: 0 -7% 0 7%; z-index: -1; mask: linear-gradient(90deg, transparent, #000 12%), linear-gradient(#000 82%, transparent); mask-composite: intersect; }
+.hero-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
+.hero::after { content: ""; display: block; position: absolute; z-index: -1; inset: 0 0 auto; height: 150px; background: linear-gradient(rgba(5, 4, 7, 0.95) 20%, transparent); }
+.hname { font-size: clamp(3rem, 6.4vw, 7rem); line-height: 0.95; margin: 0; } .hname .w { display: block; }
+.js .hname span { filter: none; }
+.role { font-size: 1.2rem; font-weight: 600; color: var(--fg); } .caret { display: none; }
+.hero-lead { max-width: 24rem; line-height: 1.45; margin-top: 14px; } .when, .open { font-size: 1rem; color: var(--soft); } .open i { box-shadow: none; }
+.actions { justify-content: flex-start; }
+.btn, .btn-line { border: 0; border-radius: 99px; min-height: 58px; padding: 0 28px; font-size: 1.0625rem; font-weight: 600; box-shadow: none; color: #0a1026; background: #fff; }
+.btn-line { background: rgba(255, 255, 255, 0.16); color: #fff; } .btn::after { display: none; } .btn:hover { box-shadow: none; }
+.btn-sm { min-height: 46px; padding: 0 20px; font-size: 1rem; }
+
+.fact, .case, .own, .tier, .nums div, .contacts a, .term { border: 0 !important; border-radius: 26px; box-shadow: none !important; }
+.nums div { border-radius: 18px; } .fact { padding: 30px 28px; } .fact b { font-size: clamp(2.2rem, 4vw, 4rem); } .case { padding: clamp(22px, 3.2vw, 52px); }
+.case-name { font-size: clamp(3rem, 6vw, 6rem); } .offers li { border: 0; padding: 0; } .offers h3 { font-size: 1.5rem; }
+.chips i, .vtabs button { border-radius: 99px; padding: 8px 16px; font-size: 1rem; color: var(--fg); } .vstage { border-radius: 20px; background: #090a12; }
+.list li::before { border-radius: 9px; transform: none; top: 17px; }
+.row { border: 0 !important; } .row .v { font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1; } .what b { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.03em; } .src { display: none; }
+.tier li { border: 0 !important; } .tier li b { font-size: 1.15rem; } .tier-name { font-size: 1.3rem; font-weight: 600; color: var(--fg); } .tier li span, .stack dt { font-size: 1rem; }
+.own-name { font-size: 2rem; } .own-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
+.steps::before, .steps li::before, .steps li::after, .steps b i, .steps b::before { display: none !important; } .steps b { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.035em !important; } .steps b::first-letter { text-transform: uppercase; }
+.stack div { border: 0 !important; } .foot { border: 0; } .foot > span { font-size: 1rem; } .contacts span, .vhint, .case-tag { font-size: 1rem; }
+
+@media (max-width: 860px) { .home { width: auto; } .home span { display: inline; } }
+@media (max-width: 1180px) { .hero { min-height: 100svh; } }
+@media (max-aspect-ratio: 4/5) {
+  .hero { justify-content: flex-start; padding: 51svh var(--gut) 32px; } .hero-pic { inset: -9svh 0 auto; height: 100svh; mask: linear-gradient(#000 52%, rgba(0, 0, 0, 0.35) 64%, transparent 92%); }
+  .hero-lead { max-width: 32rem; } .role { margin-top: 12px; } .open { display: none; } .actions { margin-top: 22px; gap: 10px; }
+}
+@media (max-width: 600px) { .hname { font-size: 12.5vw; } .hero .btn { min-height: 54px; padding: 0 20px; gap: 10px; font-size: 1rem; } .hero .when { display: none; } }
