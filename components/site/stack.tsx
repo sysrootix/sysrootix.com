@@ -3,9 +3,11 @@ import { join } from "node:path"
 import { IconArrowUpRight, IconBrandRust, IconBrandSwift, IconBrandTypescript, IconTerminal2 } from "@tabler/icons-react"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { home, type Lang } from "@/content/home"
+import { home, href, type Lang } from "@/content/home"
+import { projects, uses } from "@/content/uses"
 import { highlight } from "@/lib/highlight"
 import { SectionHead } from "./bits"
+import { StackMap } from "./stack-map"
 
 const langs = [
   { id: "rust", name: "Rust", icon: <IconBrandRust stroke={1.5} />, file: "rate_limit.rs", grammar: "rust", url: "https://github.com/sysrootix/bandito-dev/blob/main/server/bandito-cloud/src/rate_limit.rs" },
@@ -41,14 +43,11 @@ export async function Stack({ lang }: { lang: Lang }) {
           </TabsContent>
         ))}
       </Tabs>
-      <dl className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-        {t.groups.map(([name, list], i) => (
-          <div key={name} data-reveal style={{ "--d": `${(i % 3) * 60}ms` } as React.CSSProperties}>
-            <dt className="text-[15px] text-muted-foreground">{name}</dt>
-            <dd className="mt-1 text-[19px] leading-snug tracking-[-0.015em]">{list}</dd>
-          </div>
-        ))}
-      </dl>
+      <div data-reveal className="mt-20 lg:mt-28">
+        <h3 className="text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-tight font-[550] tracking-[-0.035em]">{t.mapTitle}</h3>
+        <p className="mt-2 max-w-[34rem] text-[17px] leading-snug text-muted-foreground">{t.mapText}</p>
+        <StackMap groups={t.groups} uses={uses} label={t.mapTitle} projects={projects.map(([slug, name]) => ({ slug, name, url: href(lang, `/cases/${slug}/`) }))} />
+      </div>
     </section>
   )
 }

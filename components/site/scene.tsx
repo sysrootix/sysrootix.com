@@ -7,6 +7,7 @@ import { play } from "@/lib/sound"
 import { SKIES, type Sky } from "@/lib/sky"
 import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
+import { LivingScene } from "./living"
 
 const icons = { morning: IconSunrise, day: IconSun, evening: IconSunset2, night: IconMoon }
 const subscribe = (notify: () => void) => {
@@ -57,6 +58,18 @@ export function SkySwitch({ labels, className }: { labels: Record<Sky | "label",
           </button>
         )
       })}
+    </div>
+  )
+}
+
+/** Движение на первом экране: для каждого времени суток свой холст. */
+export function HeroLife({ labels }: { labels: { play: string; pause: string } }) {
+  const sky = useSky()
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[10/9] sm:aspect-[16/10] lg:inset-0 lg:aspect-auto">
+      <div className="absolute inset-0 overflow-hidden rounded-[24px] lg:rounded-[28px]">
+        <LivingScene key={sky} name={sky} find={`.sky > [data-sky="${sky}"] img`} labels={labels} className="object-[50%_78%] lg:object-[100%_70%]" button="pointer-events-auto absolute top-4 left-3 z-3 lg:top-auto lg:right-[13.5rem] lg:bottom-6 lg:left-auto" />
+      </div>
     </div>
   )
 }

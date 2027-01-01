@@ -7,6 +7,7 @@ import { crumbs, person, updated } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { Phone } from "./bits"
 import { Ld } from "./ld"
+import { LivingScene } from "./living"
 import { Playground } from "./playground-lazy"
 import { Zoom } from "./zoom"
 
@@ -32,8 +33,9 @@ export function CasePage({ c, lang }: { c: Case; lang: Lang }) {
             </div>
           </div>
         </div>
-        <div className="mt-9 overflow-hidden rounded-[24px] bg-sand-strong lg:mt-12 lg:rounded-[28px]" style={{ viewTransitionName: `cover-${c.slug}` }}>
+        <div data-cover={c.slug} className="relative mt-9 overflow-hidden rounded-[24px] bg-sand-strong lg:mt-12 lg:rounded-[28px]" style={{ viewTransitionName: `cover-${c.slug}` }}>
           <img src={`/assets/case/${c.slug}.webp`} srcSet={`/assets/case/${c.slug}-1200.webp 1200w, /assets/case/${c.slug}.webp 2400w`} sizes="(max-width: 767px) 160vw, 1248px" width={2400} height={1351} fetchPriority="high" alt={t.alt} className="aspect-[4/3] w-full object-cover object-[76%_50%] md:aspect-[16/9] md:object-center" />
+          <LivingScene name={`cover-${c.slug}`} find={`[data-cover="${c.slug}"] img`} labels={{ play: home[lang].hero.play, pause: home[lang].hero.pause }} className="object-[76%_50%] md:object-center" button="absolute right-3 bottom-3 z-3 lg:right-5 lg:bottom-5" />
         </div>
         <dl className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-3">
           {([[p.role, t.role], [p.platforms, t.platforms], [p.stack, lang === "en" ? c.stack.replace("1С", "1C") : c.stack]] as const).map(([k, v]) => (
@@ -71,7 +73,7 @@ export function CasePage({ c, lang }: { c: Case; lang: Lang }) {
       {c.slug === "ui" && <section id="try" className="wrap pt-20 lg:pt-28" aria-label="sysrootix/ui"><Playground lang={lang} /></section>}
 
       {wides.length > 0 && (
-        <section id="shots" className={cn("wrap grid gap-4 pt-20 lg:pt-28", wides.length > 1 && "lg:grid-cols-2")} aria-label={p.screens}>
+        <section id="shots" className="wrap grid gap-5 pt-20 lg:pt-28" aria-label={p.screens}>
           {wides.map((s) => <div key={s.src} data-reveal><Zoom {...s} label={p.zoom} /></div>)}
         </section>
       )}
@@ -83,9 +85,9 @@ export function CasePage({ c, lang }: { c: Case; lang: Lang }) {
         </div>
         <ol data-reveal className="mt-10 flex flex-col gap-2 lg:flex-row lg:items-stretch lg:gap-3">
           {t.how.map((node, i) => (
-            <li key={node} className="flex flex-col gap-2 lg:flex-1 lg:flex-row lg:items-center lg:gap-3">
+            <li key={node} style={{ "--i": i } as React.CSSProperties} className="flex flex-col gap-2 lg:flex-1 lg:flex-row lg:items-center lg:gap-3">
               {i > 0 && <IconArrowRight aria-hidden className="mx-6 size-5 shrink-0 rotate-90 text-muted-foreground lg:mx-0 lg:rotate-0" stroke={1.75} />}
-              <span className="flex min-h-20 flex-1 items-center rounded-[20px] bg-sand px-6 py-5 text-[19px] leading-snug font-medium tracking-[-0.02em] lg:min-h-32 lg:self-stretch">{node}</span>
+              <span className="flow flex min-h-20 flex-1 items-center rounded-[20px] bg-sand px-6 py-5 text-[19px] leading-snug font-medium tracking-[-0.02em] lg:min-h-32 lg:self-stretch">{node}</span>
             </li>
           ))}
         </ol>
@@ -97,7 +99,7 @@ export function CasePage({ c, lang }: { c: Case; lang: Lang }) {
           {t.numbers.map(([n, label]) => (
             <div key={label} data-reveal className="flex flex-col-reverse justify-end gap-2">
               <dt className="max-w-[17rem] text-[17px] leading-snug text-muted-foreground">{label}</dt>
-              <dd className="text-[clamp(3rem,5.4vw,4.75rem)] leading-none font-[550] tracking-[-0.045em]">{n}</dd>
+              <dd className="text-[clamp(3rem,5.4vw,4.75rem)] leading-none font-[550] tracking-[-0.045em]" data-count>{n}</dd>
             </div>
           ))}
         </dl>

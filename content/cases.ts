@@ -85,7 +85,7 @@ export const cases: Case[] = [
   {
     slug: "ui",
     name: "sysrootix/ui",
-    stack: "TypeScript, React, Tailwind, Base UI, Motion",
+    stack: "TypeScript, React, Tailwind, Base UI, Motion, MCP",
     links: [["https://ui.sysrootix.com/ru", "ui.sysrootix.com"]],
     ru: {
       kind: "Свой продукт",
@@ -161,6 +161,7 @@ export const cases: Case[] = [
         phone("lb-card", "Профиль в Telegram-приложении 5LB: бонусная карта и колесо призов, данные вымышлены"),
         phone("lb-home", "Главный экран 5LB с баннером, поиском и балансом бонусов"),
         phone("lb-catalog", "Каталог 5LB с ценами, наличием и бонусами за покупку"),
+        wide("shot-5lb", "Главная страница магазина 5lb.pro"),
       ],
     },
     en: {
@@ -187,13 +188,14 @@ export const cases: Case[] = [
         phone("lb-card", "The profile in the 5LB Telegram app: loyalty card and prize wheel, sample data"),
         phone("lb-home", "The 5LB home screen with a banner, search and bonus balance"),
         phone("lb-catalog", "The 5LB catalog with prices, stock and bonuses"),
+        wide("shot-5lb", "The 5lb.pro store home page"),
       ],
     },
   },
   {
     slug: "medusa",
     name: "Medusa",
-    stack: "Swift, TypeScript, React, Node.js, PostgreSQL, 1С",
+    stack: "Swift, TypeScript, React, Expo, Node.js, PostgreSQL, PHP, 1С",
     links: [["https://mda-medusa.ru", "mda-medusa.ru"], ["https://app.mda-platform.top", "Приложение"]],
     ru: {
       kind: "Сеть магазинов и франшиза",
@@ -219,7 +221,6 @@ export const cases: Case[] = [
         phone("mda-card", "Бонусная карта в Telegram-приложении Medusa: баланс, статус и акции, данные вымышлены"),
         phone("mda-qr", "QR-код карты Medusa для кассы"),
         phone("mda-friend", "Приглашение друга в Medusa: по 300 бонусов каждому"),
-        phone("mda-services", "Экран сервисов Medusa: каталог, магазины, призы"),
       ],
     },
     en: {
@@ -246,7 +247,6 @@ export const cases: Case[] = [
         phone("mda-card", "The loyalty card in the Medusa Telegram app: balance, status and offers, sample data"),
         phone("mda-qr", "The Medusa card QR code for the till"),
         phone("mda-friend", "Inviting a friend to Medusa: 300 bonuses each"),
-        phone("mda-services", "The Medusa services screen: catalog, stores, prizes"),
       ],
     },
   },
@@ -323,9 +323,9 @@ export const cases: Case[] = [
         ["Обновляется само", "Новое сообщение появляется через пару секунд, страницу перезагружать не нужно."],
       ],
       how: ["Telegram, WhatsApp, MAX, сайт", "Сервер на Rust", "Окно оператора", "Подсказки ИИ"],
-      howNote: "Внутри переписка покупателей, поэтому экраны не показываю. Кабинет открывается только сотрудникам.",
+      howNote: "Покупатели и цифры на экранах вымышленные. Настоящий кабинет открывается только сотрудникам.",
       numbers: [["4", "канала в одном окне"], ["2", "сети, данные разделены"], ["410", "тестов перед каждой выкладкой"]],
-      shots: [],
+      shots: [wide("shot-rootdesk1", "Переписка в RootDesk: очередь обращений, диалог и карточка покупателя из CRM, данные вымышлены", 1440, 860), wide("shot-rootdesk2", "Статистика RootDesk: сколько обращений пришло и как быстро ответили, данные вымышлены", 1440, 860)],
     },
     en: {
       kind: "Internal tool",
@@ -345,9 +345,9 @@ export const cases: Case[] = [
         ["Updates itself", "A new message appears within a couple of seconds, no reload needed."],
       ],
       how: ["Telegram, WhatsApp, MAX, website", "Rust server", "Operator window", "AI suggestions"],
-      howNote: "It holds customers' private messages, so I don't show the screens. Only staff can sign in.",
+      howNote: "The customers and numbers on the screens are made up. Only staff can open the real one.",
       numbers: [["4", "channels in one window"], ["2", "chains, separated data"], ["410", "tests before every release"]],
-      shots: [],
+      shots: [wide("shot-rootdesk1", "A RootDesk conversation: the queue, the dialog and the customer card from the CRM, sample data", 1440, 860), wide("shot-rootdesk2", "RootDesk statistics: how many requests came in and how fast they were answered, sample data", 1440, 860)],
     },
   },
 ]

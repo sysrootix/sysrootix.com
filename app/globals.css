@@ -18,8 +18,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Своё у сайта: тёплый тон плашек и плавная шкала заголовков. Остальное берётся из темы sysrootix/ui. */
-:root { --sand: oklch(96.6% 0.005 80); --sand-strong: oklch(93.4% 0.007 80); --muted-foreground: oklch(49.5% 0.004 80); }
-.dark { --sand: oklch(19% 0.004 80); --sand-strong: oklch(24% 0.005 80); --muted-foreground: oklch(70.8% 0 0); }
+:root { --sand: oklch(96.6% 0.005 80); --sand-strong: oklch(93.4% 0.007 80); --flow: oklch(88% 0.055 258); --muted-foreground: oklch(49.5% 0.004 80); }
+.dark { --sand: oklch(19% 0.004 80); --sand-strong: oklch(24% 0.005 80); --flow: oklch(38% 0.1 258); --muted-foreground: oklch(70.8% 0 0); }
 @theme inline {
   --color-sand: var(--sand);
   --color-sand-strong: var(--sand-strong);
@@ -27,7 +27,7 @@
 
 @layer base {
   html { scrollbar-color: var(--scrollbar-thumb) transparent; scrollbar-width: thin; scroll-padding-top: 5.5rem; }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: no-preference) { html.smooth { scroll-behavior: smooth; } }
   body { overflow-x: clip; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -40,6 +40,9 @@
   .title { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 550; }
   .lead { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem); line-height: 1.5; letter-spacing: -0.011em; color: var(--muted-foreground); }
   .lead b { font-weight: inherit; color: var(--foreground); }
+  /* Лента от края до края, первая карточка стоит по общей сетке. */
+  .strip { --edge: max(1.25rem, calc((100vw - 82rem) / 2 + 2rem)); padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
+  @media (min-width: 48rem) { .strip { --edge: max(2rem, calc((100vw - 82rem) / 2 + 2rem)); } }
   .link { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 30%, transparent); text-underline-offset: 0.2em; transition: text-decoration-color 150ms; }
   .link:hover { text-decoration-color: currentColor; }
 }
@@ -85,10 +88,43 @@ html[data-sky-from="night"] .sky > [data-sky="night"] { display: block; }
   .bar { transform-origin: left; }
   .ready [data-reveal]:not(.in) .bar { scale: 0 1; }
   .ready [data-reveal].in .bar { transition: scale 1100ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + 250ms); }
+  /* Сигнал проходит по звеньям схемы слева направо. */
+  .in .flow { animation: flow 5s ease-in-out infinite; animation-delay: calc(var(--i) * 420ms + 600ms); }
+  @keyframes flow { 0%, 22%, 100% { background-color: var(--sand); } 8% { background-color: var(--flow); } }
+  .price { animation: price 500ms var(--ease-out) both; }
+  @keyframes price { from { opacity: 0; translate: 0 0.5em; } }
   .msg-in { animation: msg-in 320ms var(--ease-out) both; }
   @keyframes msg-in { from { opacity: 0; translate: 0 10px; scale: 0.98; } }
   .dot { animation: dot 1.1s ease-in-out infinite; }
   @keyframes dot { 0%, 60%, 100% { opacity: 0.3; translate: 0 0; } 30% { opacity: 1; translate: 0 -3px; } }
+}
+
+/* Колода кейсов: карточки прилипают одна поверх другой. На низком экране это обычный список. */
+.deck-card { height: clamp(30rem, calc(100svh - 8.5rem), 38rem); }
+@media (min-width: 64rem) { .deck-card { height: clamp(30rem, calc(100svh - 9.5rem), 43rem); } }
+.deck-shade { opacity: calc(var(--p, 0) * 0.5); }
+@media (max-width: 63.99rem) { .deck-cover > :is(img, canvas) { mask-image: linear-gradient(transparent, #000 22%); } }
+[data-cover="rootdesk"] .deck-cover > :is(img, canvas) { mask-image: linear-gradient(90deg, transparent, #000 16%); }
+@media (max-width: 63.99rem) { [data-cover="rootdesk"] .deck-cover > :is(img, canvas) { mask-image: linear-gradient(transparent, #000 22%); } }
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .deck-card { position: sticky; top: 5.25rem; }
+  .deck-in { scale: calc(1 - var(--p, 0) * 0.055); translate: 0 calc(var(--p, 0) * -14px); transform-origin: 50% 0; }
+}
+
+/* Движение, привязанное к прокрутке. Где браузер этого не умеет, всё стоит на месте и читается. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .story { view-timeline: --story block; }
+    .story .lit { animation: lit linear both; animation-timeline: --story; animation-range: cover calc(14% + var(--w) * 42%) cover calc(22% + var(--w) * 42%); }
+    @keyframes lit { from { opacity: 0.22; } }
+    .widen { animation: widen linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes widen { from { clip-path: inset(0 max(1.25rem, 6vw) 0 round 40px); } to { clip-path: inset(0 0 0 round 0); } }
+    .strip img { animation: pan linear both; animation-timeline: view(inline); }
+    @keyframes pan { from { object-position: 78% 50%; } to { object-position: 22% 50%; } }
+  }
+  /* Год на GitHub проступает слева направо. */
+  .ready [data-reveal]:not(.in) .wave { clip-path: inset(-20px 100% -20px -20px); }
+  .ready [data-reveal].in .wave { clip-path: inset(-20px -20px -20px -20px); transition: clip-path 1600ms var(--ease-out) 200ms; }
 }
 
 /* Переход между русской и английской версией и обычными страницами. */
@@ -100,3 +136,10 @@ html[data-sky-from="night"] .sky > [data-sky="night"] { display: block; }
 /* Четыре языка помещаются на телефоне без прокрутки. */
 @media (max-width: 639px) { #stack .sx-tabs-trigger { height: 40px; padding-inline: clamp(0.6rem, 3.6vw, 0.95rem); } #stack .sx-tabs-trigger .sx-tabs-icon { display: none; } }
 .chips .sx-filter-chips-item { height: 2.5rem; padding-inline: clamp(0.7rem, 3.6vw, 0.95rem); font-size: clamp(0.875rem, 4vw, 0.9375rem); }
+
+/* 300 чеков: 60 столбцов по 5 штук, каждый квадрат — один чек. */
+.ticks { aspect-ratio: auto; background: radial-gradient(circle, currentColor 2.6px, transparent 3px) 0 0 / calc(100% / 60) 20%; opacity: 0.9; }
+@media (prefers-reduced-motion: no-preference) {
+  .ready [data-reveal]:not(.in) .ticks { clip-path: inset(0 100% 0 0); }
+  .ready [data-reveal] .ticks { transition: clip-path 1800ms var(--ease-out) 250ms; }
+}

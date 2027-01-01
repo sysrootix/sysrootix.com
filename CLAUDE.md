@@ -39,15 +39,24 @@ The site is about the owner: who he is, what he writes in, his work, then servic
 - `components/site/*`: sections. Links that look like buttons use `LinkButton`, real buttons use `ui/button`.
 - Links are plain `<a>` on purpose: full page loads give cross-document view transitions (`cover-<slug>`) and correct statistics, speculation rules prefetch the next page.
 - Scene on the first screen: `public/assets/scene/{morning,day,evening,night}` with `-1200` and `-m`; chosen by Khabarovsk time in `lib/sky.ts` before the first paint, the visitor can switch it.
+- Home sections: `story.tsx` (about, words light up on scroll), `path-strip.tsx`, `stack-map.tsx` + `content/uses.ts` (technology → cases, keep in step with `stack` in `cases.ts`), `case-stack.tsx` (sticky deck of cases), `service-list.tsx` + `service-art.tsx` (live previews).
 - `public/`: hand-written pages (`game.html`, `public/*` articles), `portfolio/` (redirects to the home page, résumé html + pdf), `stats.js`, IndexNow key.
 - When texts change, change `updated` in `lib/seo.ts` (sitemap `lastmod`).
 - Dev: `npm run dev` (port 3200). Check: `bash .claude/verify.sh` = types, build, `tools/check.mjs` (links, anchors, titles, canonical, hreflang, JSON-LD, sitemap).
-- Delivery: branch → PR → CI → merge to `main` = deploy (`.github/workflows/site.yml`, Pages source is "GitHub Actions"), then IndexNow.
+- Delivery: branch → PR → CI → merge to `main` = deploy (`.github/workflows/site.yml`, Pages source is "GitHub Actions"), then IndexNow. The same workflow redeploys `main` every night to refresh the GitHub activity.
+
+## Motion
+
+- Living pictures: a canvas over an ordinary `<img>` (`components/site/living.tsx`, runner `lib/living.ts`). Raccoon rooms are in `lib/living-room.ts`, case covers in `lib/living-covers.ts` (one GLSL snippet per slug). Coordinates are fractions of the full 16:9 frame: after replacing a picture, redo its coordinates. Screens of phones and laptops must never move.
+- No video files. The canvas starts after `load`, only on screen, and falls back to the picture with reduced motion, data saving, no GPU, a software renderer or slow frames. One pause button stops every picture.
+- Scroll effects (`.lit`, `.widen`, `.strip img`) are CSS `animation-timeline` inside `@supports`; without it everything is simply visible. Numbers count up through `data-count` in `reveal.tsx`.
+- `html.smooth` is added after load. Do not enable smooth scrolling earlier: Safari then stops halfway on links like `/#cases`.
 
 ## Pictures
 
 - App screens in `public/assets/app` come from the current Telegram Mini Apps of 5LB and Medusa (the owner asked for these, 01.2027) with made-up customers. Never show real customers' data, vape goods, unreleased features or generated screens.
 - Case covers `assets/case/<slug>.webp` (2400×1351, `-1200`): a Codex-generated scene with the real screen composited in. `shot-*` are real screenshots.
+- RootDesk screenshots (`shot-rootdesk*`) come from a mock API with made-up people. On `shot-5lb` the shop phone is painted over: keep it that way.
 - Covers for social networks: `node tools/og.mjs` → `assets/og/*.jpg`. Run it after a new case, service or title.
 - The owner is shown as a raccoon. Never generate a human portrait of him.
 
