@@ -24,7 +24,7 @@ export type HeaderData = {
   services: [href: string, name: string][]
 }
 
-// Поиск нужен не всем, поэтому его код приезжает при первом открытии.
+// Поиск нужен не всем: его код приезжает, когда страница уже показана, чтобы ⌘K открывался сразу и первые буквы не терялись.
 const loadSearch = () => import("./search")
 const Search = React.lazy(loadSearch)
 
@@ -58,6 +58,13 @@ export function Header({ data }: { data: HeaderData }) {
     return () => removeEventListener("scroll", read)
   }, [])
   React.useEffect(() => setMenu(false), [path])
+  React.useEffect(() => {
+    let id: ReturnType<typeof setTimeout>
+    const later = () => { id = setTimeout(() => void loadSearch().catch(() => {}), 1200) }
+    if (document.readyState === "complete") later()
+    else addEventListener("load", later, { once: true })
+    return () => { clearTimeout(id); removeEventListener("load", later) }
+  }, [])
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.code !== "KeyK" || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.repeat) return

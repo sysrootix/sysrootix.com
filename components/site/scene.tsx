@@ -19,20 +19,24 @@ export const useSky = () =>
   React.useSyncExternalStore<Sky>(subscribe, () => (document.documentElement.dataset.sky as Sky) || "evening", () => "evening")
 
 export function SkySwitch({ labels, className }: { labels: Record<Sky | "label", string>; className?: string }) {
-  const sky = useSky()
+  const shown = useSky()
+  const [next, setNext] = React.useState<Sky | null>(null)
+  const sky = next ?? shown
   const wanted = React.useRef(sky)
   const pick = async (next: Sky) => {
     const root = document.documentElement
-    if (next === root.dataset.sky) return
+    if (next === root.dataset.sky) { wanted.current = next; setNext(null); return }
     play("select", { index: SKIES.indexOf(next) })
     track("sky", { to: next })
     wanted.current = next
+    setNext(next)
     // Сначала догружаем картинку, потом меняем: под ней остаётся прежняя, пустоты не видно.
     const img = document.querySelector<HTMLImageElement>(`.sky > [data-sky="${next}"] img`)
     if (img) { img.loading = "eager"; await img.decode().catch(() => {}) }
     if (wanted.current !== next) return
     root.dataset.skyFrom = root.dataset.sky || "evening"
     root.dataset.sky = next
+    setNext(null)
   }
   return (
     <div role="radiogroup" aria-label={labels.label} className={cn("flex gap-0.5 rounded-full bg-black/45 p-1 text-white", className)}
