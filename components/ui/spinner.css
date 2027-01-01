@@ -1,0 +1,28 @@
+@keyframes sx-spinner-bar {
+  0% { opacity: 1; }
+  100% { opacity: 0.15; }
+}
+@keyframes sx-spinner-ray {
+  0% { opacity: 0.56; }
+  100% { opacity: 0.11; }
+}
+@keyframes sx-spinner-spin {
+  to { rotate: 360deg; }
+}
+@keyframes sx-spinner-breathe {
+  50% { opacity: 0.4; }
+}
+.sx-spinner-turn {
+  animation: sx-spinner-spin var(--spinner-dur, 0.9s) linear infinite;
+}
+/* The check disc pops in: the scale overshoots while the opacity eases in, 220ms each. */
+.sx-spinner-disc {
+  transition:
+    opacity 220ms cubic-bezier(0.34, 1.35, 0.64, 1),
+    scale 220ms cubic-bezier(0.34, 1.96, 0.94, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-spinner-turn { animation: sx-spinner-breathe 2s ease-in-out infinite; }
+  /* No overshoot or scale for reduced motion, only a fade. */
+  .sx-spinner-disc { transition: opacity 220ms ease-out; }
+}

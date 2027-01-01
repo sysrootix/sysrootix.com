@@ -1,0 +1,159 @@
+/*
+ * Timeline. Items fade in one after another (stagger from --sx-i). Details open with a grid-rows transition,
+ * so their height is animated without measuring the content.
+ */
+
+/* ── list and item */
+.sx-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sx-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 12px;
+  padding-bottom: 24px;
+}
+.sx-timeline-item:last-child {
+  padding-bottom: 0;
+}
+/* The line runs from this marker down to the next one. */
+.sx-timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: -6px;
+  left: 11px;
+  width: 1px;
+  background: var(--border);
+}
+
+/* ── marker: a dot with a background ring, so the line stops short of it */
+.sx-timeline-marker {
+  position: relative;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  margin: 6px 8px 0;
+  border-radius: 9999px;
+  background: var(--muted-foreground);
+  box-shadow: 0 0 0 4px var(--background);
+}
+.sx-timeline-marker[data-tone="info"] {
+  background: var(--info);
+}
+.sx-timeline-marker[data-tone="success"] {
+  background: var(--success);
+}
+.sx-timeline-marker[data-tone="warning"] {
+  background: var(--warning);
+}
+.sx-timeline-marker[data-tone="error"] {
+  background: var(--error);
+}
+
+/* ── content */
+.sx-timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.sx-timeline-time {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── details toggle and region */
+.sx-timeline-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 2px 4px 2px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+  outline: none;
+}
+.sx-timeline-toggle:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+@media (hover: hover) {
+  .sx-timeline-toggle:hover {
+    color: var(--foreground);
+  }
+}
+.sx-timeline-chevron {
+  width: 14px;
+  height: 14px;
+  transition: rotate 0.2s var(--ease-snap);
+}
+.sx-timeline-toggle[aria-expanded="true"] .sx-timeline-chevron {
+  rotate: 180deg;
+}
+.sx-timeline-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.22s var(--ease-out),
+    opacity 0.22s var(--ease-out);
+}
+.sx-timeline-details[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.sx-timeline-details-inner {
+  min-height: 0;
+  overflow: hidden;
+  transition: padding-top 0.22s var(--ease-out);
+}
+.sx-timeline-details[data-open] .sx-timeline-details-inner {
+  padding-top: 4px;
+}
+
+/* ── entrance: fade and a 2px blur settle from 6px below, one item after another */
+.sx-timeline[data-animate] .sx-timeline-item {
+  animation: sx-timeline-fade 0.3s var(--ease-out) both;
+  animation-delay: calc(var(--sx-i, 0) * 70ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sx-timeline[data-animate] .sx-timeline-item {
+    animation-name: sx-timeline-in;
+    animation-duration: 0.42s;
+  }
+}
+@keyframes sx-timeline-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sx-timeline-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    translate: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-timeline-chevron,
+  .sx-timeline-details,
+  .sx-timeline-details-inner {
+    transition: none;
+  }
+}

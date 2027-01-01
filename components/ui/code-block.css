@@ -1,0 +1,19 @@
+/* Removed lines carry a hatched bar so they read apart from added lines at a glance. */
+.sx-code-block-hatch {
+  background-image: repeating-linear-gradient(-45deg, var(--error) 0 1.5px, transparent 1.5px 4px);
+}
+
+/* Shiki writes one colour per theme into custom properties; the dark theme takes over under .dark. */
+.sx-code-tok {
+  color: var(--tok-light);
+  transition: color var(--duration-fast) var(--ease-snap);
+}
+.dark .sx-code-tok {
+  color: var(--tok-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-code-tok {
+    transition: none;
+  }
+}

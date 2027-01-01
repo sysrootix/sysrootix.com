@@ -1,0 +1,25 @@
+/*
+ * Avatar group motion. The lift per item comes from --sx-lift / --sx-scale (set in avatar.tsx).
+ * Going back to rest overshoots like a spring; while the pointer is over the group it eases out.
+ */
+.sx-avatar-item {
+  transform: translateY(var(--sx-lift, 0px)) scale(var(--sx-scale, 1));
+  transition: transform 0.32s cubic-bezier(0.34, 3.85, 0.64, 1);
+}
+/*
+ * Overlapping avatars need a ring in the colour of the surface under the group (--sx-avatar-ring).
+ * The selectors follow the DOM, one wrapper deep, so an avatar in a portalled card gets no ring.
+ */
+.sx-avatar-group > .sx-avatar-item,
+.sx-avatar-group > * > .sx-avatar-item {
+  box-shadow: 0 0 0 4px var(--sx-avatar-ring, var(--background));
+}
+.sx-avatar-group[data-hovering] .sx-avatar-item {
+  transition-timing-function: var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-avatar-item {
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,61 @@
+/*
+ * Accordion motion: panel height 0.3s, body fades 0.3s, icon morphs 0.3s (each chevron stroke grows into a diagonal of the cross, plus turns 45 degrees).
+ * Base UI sets --accordion-panel-height; the panel mounts with data-starting-style and unmounts after data-ending-style.
+ * Open state of the icons is always applied; reduced motion only drops the movement and keeps a 0.15s fade of the panel.
+ */
+.sx-accordion-trigger {
+  transition: color 0.15s var(--ease-snap), box-shadow 0.15s var(--ease-snap), outline-color 0.15s var(--ease-snap);
+}
+
+.sx-accordion-item[data-open] .sx-accordion-plus {
+  rotate: 45deg;
+  color: var(--foreground);
+}
+.sx-accordion-chevron path { transform-box: fill-box; transform-origin: center; vector-effect: non-scaling-stroke; }
+.sx-accordion-item[data-open] .sx-accordion-chevron path:first-child {
+  transform: translate(2.25px, -0.75px) scale(2);
+}
+.sx-accordion-item[data-open] .sx-accordion-chevron path:last-child {
+  transform: translate(-2.25px, -0.75px) scale(2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sx-accordion-panel {
+    height: var(--accordion-panel-height);
+    transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sx-accordion-panel[data-starting-style],
+  .sx-accordion-panel[data-ending-style] {
+    height: 0;
+  }
+  /* Closing uses a gentler ease-in-out: the opening curve moves most of the height in the first 50ms, which reads as a cut. */
+  .sx-accordion-panel[data-ending-style] {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .sx-accordion-body {
+    transition: opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .sx-accordion-panel[data-ending-style] .sx-accordion-body {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  .sx-accordion-panel[data-starting-style] .sx-accordion-body,
+  .sx-accordion-panel[data-ending-style] .sx-accordion-body {
+    opacity: 0;
+  }
+  .sx-accordion-chevron path {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sx-accordion-plus {
+    transition: rotate 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-accordion-panel {
+    transition: opacity 0.15s var(--ease-snap);
+  }
+  .sx-accordion-panel[data-starting-style],
+  .sx-accordion-panel[data-ending-style] {
+    opacity: 0;
+  }
+}

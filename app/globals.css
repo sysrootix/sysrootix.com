@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "../components/ui/accordion.css";
+@import "../components/ui/avatar.css";
+@import "../components/ui/button.css";
+@import "../components/ui/command-menu.css";
+@import "../components/ui/dialog.css";
+@import "../components/ui/filter-chips.css";
+@import "../components/ui/lightbox.css";
+@import "../components/ui/spinner.css";
+@import "../components/ui/tabs.css";
+@import "../components/ui/task-list.css";
+@import "../components/ui/textarea.css";
+@import "../components/ui/timeline.css";
+@import "../components/ui/toast.css";
+@import "../components/ui/tooltip.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Своё у сайта: тёплый тон плашек и плавная шкала заголовков. Остальное берётся из темы sysrootix/ui. */
+:root { --sand: oklch(96.6% 0.005 80); --sand-strong: oklch(93.4% 0.007 80); --muted-foreground: oklch(49.5% 0.004 80); }
+.dark { --sand: oklch(19% 0.004 80); --sand-strong: oklch(24% 0.005 80); --muted-foreground: oklch(70.8% 0 0); }
+@theme inline {
+  --color-sand: var(--sand);
+  --color-sand-strong: var(--sand-strong);
+}
+
+@layer base {
+  html { scrollbar-color: var(--scrollbar-thumb) transparent; scrollbar-width: thin; scroll-padding-top: 5.5rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 48rem) { .wrap { padding-inline: 2rem; } }
+  .display { font-size: clamp(1.95rem, 0.6rem + 5.6vw, 4.75rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 550; }
+  .title { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 550; }
+  .lead { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem); line-height: 1.5; letter-spacing: -0.011em; color: var(--muted-foreground); }
+  .lead b { font-weight: inherit; color: var(--foreground); }
+  .link { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 30%, transparent); text-underline-offset: 0.2em; transition: text-decoration-color 150ms; }
+  .link:hover { text-decoration-color: currentColor; }
+}
+
+/* Подсветка кода считается при сборке, в обеих темах сразу. */
+.sx-code .shiki, .sx-code .shiki span { background: transparent !important; }
+.dark .sx-code .shiki, .dark .sx-code .shiki span { color: var(--shiki-dark) !important; }
+.sx-code pre { outline-offset: -3px; }
+
+/* Сцена за окном. Время суток ставит скрипт в <head> по часам Хабаровска, лишние картинки не грузятся. */
+.sky > * { display: none; }
+html:not([data-sky]) .sky > [data-sky="evening"],
+html[data-sky="morning"] .sky > [data-sky="morning"],
+html[data-sky="day"] .sky > [data-sky="day"],
+html[data-sky="evening"] .sky > [data-sky="evening"],
+html[data-sky="night"] .sky > [data-sky="night"] { display: block; z-index: 1; }
+html[data-sky-from="morning"] .sky > [data-sky="morning"],
+html[data-sky-from="day"] .sky > [data-sky="day"],
+html[data-sky-from="evening"] .sky > [data-sky="evening"],
+html[data-sky-from="night"] .sky > [data-sky="night"] { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-sky-from="morning"]:not([data-sky="morning"]) .sky > :not([data-sky="morning"]),
+  html[data-sky-from="day"]:not([data-sky="day"]) .sky > :not([data-sky="day"]),
+  html[data-sky-from="evening"]:not([data-sky="evening"]) .sky > :not([data-sky="evening"]),
+  html[data-sky-from="night"]:not([data-sky="night"]) .sky > :not([data-sky="night"]) { animation: fade-in 900ms var(--ease-out) both; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Появление при прокрутке. Класс ready ставит скрипт, поэтому без него всё видно сразу. */
+@media (prefers-reduced-motion: no-preference) {
+  .ready [data-reveal]:not(.in) { opacity: 0; translate: 0 22px; }
+  .ready [data-reveal].in { transition: opacity 700ms var(--ease-out), translate 700ms var(--ease-out); transition-delay: var(--d, 0ms); }
+  .hero-in { animation: hero-in 800ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  @keyframes hero-in { from { opacity: 0; translate: 0 18px; } }
+  .bar { transform-origin: left; }
+  .ready [data-reveal]:not(.in) .bar { scale: 0 1; }
+  .ready [data-reveal].in .bar { transition: scale 1100ms var(--ease-out); transition-delay: calc(var(--d, 0ms) + 250ms); }
+  .msg-in { animation: msg-in 320ms var(--ease-out) both; }
+  @keyframes msg-in { from { opacity: 0; translate: 0 10px; scale: 0.98; } }
+  .dot { animation: dot 1.1s ease-in-out infinite; }
+  @keyframes dot { 0%, 60%, 100% { opacity: 0.3; translate: 0 0; } 30% { opacity: 1; translate: 0 -3px; } }
+}
+
+/* Переход между русской и английской версией и обычными страницами. */
+@view-transition { navigation: auto; }
+
+@media print { header, .no-print { display: none !important; } }
+
+/* Чипсы на сайте крупнее, чем в библиотеке: по ним попадают пальцем. */
+/* Четыре языка помещаются на телефоне без прокрутки. */
+@media (max-width: 639px) { #stack .sx-tabs-trigger { height: 40px; padding-inline: clamp(0.6rem, 3.6vw, 0.95rem); } #stack .sx-tabs-trigger .sx-tabs-icon { display: none; } }
+.chips .sx-filter-chips-item { height: 2.5rem; padding-inline: clamp(0.7rem, 3.6vw, 0.95rem); font-size: clamp(0.875rem, 4vw, 0.9375rem); }

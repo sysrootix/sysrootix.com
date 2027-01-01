@@ -1,0 +1,229 @@
+/*
+ * Tabs. Base UI measures the selected tab and writes --active-tab-{left,top,width,height}
+ * on the indicator; tabs.tsx moves the pill or bar edge by edge and writes the same variables on it.
+ */
+
+/* ── list ───────────────────────────────────────────────────────────── */
+.sx-tabs-list {
+  --sx-tabs-idle: var(--muted-foreground);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background: var(--muted);
+  border-radius: 9999px;
+  padding: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.sx-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+.sx-tabs-list[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+/* The list scrolls, so it clips its own focus ring: a 2px padding gives the ring room,
+ * and the matching negative margin plus the inset below keep the tabs and the bar where they were.
+ * The negative margin shrinks the list's outer size, so the width is sized past the parent's. */
+.sx-tabs-list[data-indicator="underline"] {
+  --sx-tabs-inset: 2px;
+  background: transparent;
+  border-radius: 0;
+  padding: var(--sx-tabs-inset);
+  margin: calc(var(--sx-tabs-inset) * -1);
+  width: max-content;
+  max-width: calc(100% + var(--sx-tabs-inset) * 2);
+}
+.sx-tabs-list[data-indicator="underline"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--sx-tabs-inset);
+  bottom: var(--sx-tabs-inset);
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--border);
+  z-index: 0;
+  pointer-events: none;
+}
+.sx-tabs-list[data-indicator="underline"][data-orientation="vertical"]::after {
+  inset-block: var(--sx-tabs-inset);
+  inset-inline: auto var(--sx-tabs-inset);
+  width: 2px;
+  height: auto;
+  bottom: auto;
+}
+
+/* ── trigger ────────────────────────────────────────────────────────── */
+.sx-tabs-trigger {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 32px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  color: var(--sx-tabs-idle);
+  white-space: nowrap;
+  outline: none;
+  user-select: none;
+  cursor: pointer;
+  transition:
+    transform 0.15s var(--ease-snap),
+    color 0.15s var(--ease-snap),
+    box-shadow 0.15s var(--ease-snap),
+    scale 0.15s var(--ease-snap);
+}
+.sx-tabs-list[data-indicator="pill"]:not([data-flat]) {
+  --sx-tabs-idle: color-mix(in oklab, var(--foreground) 80%, transparent);
+}
+.dark .sx-tabs-list[data-indicator="pill"]:not([data-flat]) {
+  --sx-tabs-idle: var(--muted-foreground);
+}
+.sx-tabs-list[data-indicator="underline"] .sx-tabs-trigger {
+  height: auto;
+  min-height: 34px;
+  padding: 0 12px 6px;
+}
+.sx-tabs-list[data-orientation="vertical"] .sx-tabs-trigger {
+  height: auto;
+}
+.sx-tabs-trigger[data-active] {
+  color: var(--foreground);
+}
+.sx-tabs-list[data-indicator="pill"][data-flat] .sx-tabs-trigger[data-active] {
+  color: var(--background);
+}
+@media (hover: hover) {
+  .sx-tabs-trigger:not([data-disabled]):not([data-active]):hover {
+    color: var(--foreground);
+  }
+}
+.sx-tabs-trigger:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.sx-tabs-trigger:not([data-disabled]):active {
+  scale: var(--raise-press);
+}
+.sx-tabs-trigger[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ── icon: its width opens from zero, so the label slides over */
+.sx-tabs-icon {
+  display: flex;
+  width: 0;
+  overflow: hidden;
+  transition: width 0.25s var(--ease-out);
+}
+.sx-tabs-icon-inner {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  box-sizing: border-box;
+  width: 22px;
+  padding-inline-end: 6px;
+  opacity: 0;
+  filter: blur(2px);
+  scale: 0.8;
+  transition:
+    opacity 0.25s var(--ease-out),
+    filter 0.25s var(--ease-out),
+    scale 0.25s var(--ease-out);
+}
+.sx-tabs-icon-inner > svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.sx-tabs-list[data-icons="all"] .sx-tabs-icon,
+.sx-tabs-list[data-icons="active"] .sx-tabs-trigger[data-active] .sx-tabs-icon {
+  width: 22px;
+}
+.sx-tabs-list[data-icons="all"] .sx-tabs-icon-inner,
+.sx-tabs-list[data-icons="active"] .sx-tabs-trigger[data-active] .sx-tabs-icon-inner {
+  opacity: 1;
+  filter: blur(0);
+  scale: 1;
+}
+
+/* ── indicator: pill or bar, positioned by Base UI's variables */
+.sx-tabs-indicator {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sx-tabs-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--active-tab-width) - 2px);
+  height: calc(var(--active-tab-height) - 2px);
+  translate: calc(var(--active-tab-left) + 1px) calc(var(--active-tab-top) + 1px);
+  border-radius: 9999px;
+  background: var(--background);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.04),
+    0 1px 2px rgb(0 0 0 / 0.06);
+  /* Position and size are driven frame by frame in tabs.tsx (two springs, one per edge); a transition here would fight it. */
+  transition: background-color 0.25s var(--ease-out);
+}
+.dark .sx-tabs-list[data-indicator="pill"]:not([data-flat]) .sx-tabs-pill {
+  background: oklch(38.356% 0 0);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.sx-tabs-list[data-flat] .sx-tabs-pill {
+  background: var(--foreground);
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+.sx-tabs-list[data-indicator="underline"] .sx-tabs-pill {
+  top: auto;
+  bottom: var(--sx-tabs-inset);
+  left: 0;
+  width: var(--active-tab-width);
+  height: 2px;
+  translate: var(--active-tab-left) 0;
+  border-radius: 9999px;
+  background: var(--foreground);
+  box-shadow: none;
+  z-index: 1;
+}
+.sx-tabs-list[data-indicator="underline"][data-orientation="vertical"] .sx-tabs-pill {
+  top: 0;
+  bottom: auto;
+  left: var(--sx-tabs-inset);
+  width: 2px;
+  height: var(--active-tab-height);
+  translate: 0 var(--active-tab-top);
+}
+
+/* ── panel: fades in and settles 4px when its tab is selected (the inactive panel is hidden, so it replays) */
+@media (prefers-reduced-motion: no-preference) {
+  .sx-tabs-content {
+    animation: sx-tabs-content-in 0.22s var(--ease-out) both;
+  }
+}
+@keyframes sx-tabs-content-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-tabs-trigger,
+  .sx-tabs-icon,
+  .sx-tabs-icon-inner,
+  .sx-tabs-pill {
+    transition: none;
+  }
+}
