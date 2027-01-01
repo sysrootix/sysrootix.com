@@ -1,0 +1,164 @@
+/*
+ * Lightbox geometry. The viewer is an absolute box on the dialog stage: JS sets its left, top and size while it
+ * animates from the thumbnail and sets the photo layer's transform for zoom and drag. Touch is left to the viewer
+ * (touch-action: none) so drags reach its pointer handlers.
+ */
+@keyframes sx-lightbox-shimmer {
+  to {
+    background-position: -120% 0;
+  }
+}
+/* A margin, so it never fights the translate that centres the side arrows. */
+@keyframes sx-lightbox-rise {
+  from {
+    opacity: 0;
+    margin-top: 8px;
+  }
+}
+
+@layer components {
+  .sx-lightbox-trigger:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  .sx-lightbox-zoom {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 14px;
+    cursor: zoom-in;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .sx-lightbox-zoom[data-zoomed] {
+    cursor: grab;
+  }
+  .sx-lightbox-zoom[data-panning] {
+    cursor: grabbing;
+  }
+
+  .sx-lightbox-trigger img {
+    transition: scale 0.3s cubic-bezier(0.2, 0.9, 0.1, 1), box-shadow 0.3s;
+  }
+  @media (hover: hover) {
+    .sx-lightbox-trigger:hover img {
+      scale: 1.02;
+      box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.4);
+    }
+  }
+
+  /* Blur-up: the small version, blurred, with light running over it, until the full photo is in. */
+  .sx-lightbox-preview {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .sx-lightbox-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: blur(10px);
+    scale: 1.04;
+  }
+  .sx-lightbox-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+    background-size: 220% 100%;
+    animation: sx-lightbox-shimmer 1.2s linear infinite;
+  }
+  .sx-lightbox-photo {
+    transition: opacity 0.45s ease-out;
+  }
+  .sx-lightbox-photo[data-waiting] {
+    opacity: 0;
+  }
+
+  .sx-lightbox-glass {
+    color: white;
+    background: rgb(255 255 255 / 0.12);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    outline: none;
+    cursor: pointer;
+    transition: background-color 0.2s, rotate 0.25s cubic-bezier(0.2, 0.9, 0.1, 1), scale 0.15s, opacity 0.2s;
+  }
+  .sx-lightbox-glass:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .sx-lightbox-glass:active {
+    scale: 0.94;
+  }
+  .sx-lightbox-glass:focus-visible {
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.6);
+  }
+  .sx-lightbox-close:hover {
+    rotate: 90deg;
+  }
+
+  .sx-lightbox-caption {
+    position: absolute;
+    inset-inline: 16px;
+    max-width: 600px;
+    margin-inline: auto;
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .sx-lightbox-caption,
+  .sx-lightbox-close,
+  .sx-lightbox-step {
+    animation: sx-lightbox-rise 0.46s cubic-bezier(0.2, 0.9, 0.1, 1) 0.12s backwards;
+  }
+
+  .sx-lightbox-layer {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sx-lightbox-glass,
+    .sx-lightbox-caption,
+    .sx-lightbox-photo,
+    .sx-lightbox-trigger img {
+      transition: none;
+      animation: none;
+    }
+    .sx-lightbox-preview::after {
+      animation: none;
+    }
+  }
+}
+
+/* The viewer darkens and blurs the page in both themes, so the photo is the only lit thing.
+   Outside the layer on purpose: it has to beat the unlayered dialog overlay rules. */
+[data-slot="dialog-portal"]:has(.sx-lightbox) .sx-dialog-overlay {
+  background: rgb(0 0 0 / 0.85);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: opacity 0.3s ease-out;
+}
+
+/* While the photo flies home everything around it fades with it; after that nothing is left to animate. */
+[data-slot="dialog-portal"][data-closing] :is(.sx-dialog-overlay, .sx-lightbox-close, .sx-lightbox-step, .sx-lightbox-caption) {
+  opacity: 0;
+  transition: opacity 0.14s ease-out;
+  animation: none;
+}
+[data-slot="dialog-portal"][data-closing] .sx-dialog-overlay {
+  transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-slot="dialog-portal"][data-closing] [data-ending-style] {
+  opacity: 0;
+  transition-duration: 0s;
+}
+
+.sx-lightbox-preview[data-failed]::after {
+  display: none;
+}

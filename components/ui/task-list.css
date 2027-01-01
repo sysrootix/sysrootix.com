@@ -1,0 +1,58 @@
+/*
+ * Task list: the in-progress label carries a slow highlight that sweeps across it, the folded mark of a running task spins,
+ * and the done mark pops in once every task is done. Reduced motion keeps the static colours and drops the sweep, spin and pop.
+ */
+@layer components {
+  .sx-task-sweep {
+    color: transparent;
+    background-image: linear-gradient(100deg, var(--muted-foreground) 40%, var(--foreground) 50%, var(--muted-foreground) 60%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: sx-task-sweep 1.35s linear infinite;
+  }
+  .sx-task-spin {
+    animation: sx-task-spin 2s linear infinite;
+  }
+  .sx-task-pop {
+    animation: sx-task-pop 0.26s var(--ease-spring) both;
+  }
+}
+
+@keyframes sx-task-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes sx-task-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sx-task-pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-task-sweep {
+    animation: none;
+    color: var(--foreground);
+    background: none;
+  }
+  .sx-task-spin,
+  .sx-task-pop {
+    animation: none;
+  }
+}

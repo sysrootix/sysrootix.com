@@ -1,0 +1,62 @@
+/*
+ * Dialog surfaces. The backdrop is a 20-25% black wash with a 2px blur. The panel arrives 16px low and 5% small,
+ * and leaves faster, 8px low and 2% small. Everything is a transition, so closing mid-open turns around from where it is.
+ */
+.sx-dialog-overlay {
+  background-image: linear-gradient(oklab(0 0 0 / 0.2), oklab(0 0 0 / 0.25));
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  transition: opacity 0.25s var(--ease-snap);
+}
+.sx-dialog-overlay[data-starting-style],
+.sx-dialog-overlay[data-ending-style] { opacity: 0; }
+.sx-dialog-overlay[data-ending-style] { transition-duration: 0.2s; }
+
+.sx-dialog {
+  --sx-nested: var(--nested-dialogs, 0);
+  translate: 0 calc(var(--sx-nested) * -18px);
+  scale: calc(1 - 0.03 * var(--sx-nested));
+  transition:
+    translate 0.25s var(--ease-snap),
+    scale 0.25s var(--ease-snap),
+    opacity 0.25s var(--ease-snap);
+}
+.sx-dialog[data-starting-style] {
+  translate: 0 16px;
+  scale: 0.95;
+  opacity: 0;
+}
+.sx-dialog[data-ending-style] {
+  translate: 0 8px;
+  scale: 0.98;
+  opacity: 0;
+  transition-duration: 0.2s;
+}
+/* A dialog the next one was opened from keeps its place and only steps back and up. */
+.sx-dialog[data-nested-dialog-open] { transition-duration: 0.3s; }
+.sx-dialog[data-nested-dialog-open]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: oklab(0 0 0 / 0.04);
+  pointer-events: none;
+}
+
+/* The panel resizes to the visible step. Scrolls only when the screen is shorter than the step. */
+.sx-dialog-steps {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sx-dialog-steps[data-animating] { overflow-y: hidden; }
+
+/* Fade only, no travel or scale. */
+@media (prefers-reduced-motion: reduce) {
+  .sx-dialog,
+  .sx-dialog[data-starting-style],
+  .sx-dialog[data-ending-style],
+  .sx-dialog[data-nested-dialog-open] { translate: none; scale: none; }
+  .sx-dialog-steps { transition: none; }
+}

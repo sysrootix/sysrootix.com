@@ -5,28 +5,48 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - run: bash .claude/verify.sh
-  indexnow:
-    # Сообщает Яндексу, Bing и другим поисковикам об обновлении. Google берёт адреса из sitemap.xml сам.
+      - if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+          include-hidden-files: true
+  deploy:
     if: github.event_name == 'push'
     needs: check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://sysrootix.com
+    steps:
+      - uses: actions/deploy-pages@v5
+  indexnow:
+    # Сообщает Яндексу, Bing и другим поисковикам об обновлении. Google берёт адреса из sitemap.xml сам.
+    if: github.event_name == 'push'
+    needs: deploy
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - name: Дождаться выкладки Pages
-        run: |
-          for i in $(seq 40); do
-            curl -fsS "https://sysrootix.com/sitemap.xml?t=$i" -o live.xml && cmp -s live.xml sitemap.xml && curl -fsS https://sysrootix.com/ef108e6409bed64a213b582ef08372da.txt >/dev/null && exit 0
-            sleep 15
-          done
-          echo "Pages не обновился за 10 минут"; exit 1
+      - name: Забрать опубликованную карту сайта
+        run: curl -fsS --retry 10 --retry-delay 15 --retry-all-errors "https://sysrootix.com/sitemap.xml?t=${{ github.run_id }}" -o sitemap.xml
       - name: IndexNow
         run: |
           grep -o '<loc>[^<]*' sitemap.xml | cut -c6- | jq -R . | jq -s '{host:"sysrootix.com",key:"ef108e6409bed64a213b582ef08372da",urlList:.}' > body.json

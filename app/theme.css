@@ -1,0 +1,446 @@
+/*
+ * sysrootix/ui — theme tokens.
+ * Neutral grayscale on OKLCH, one status hue per tone, layered "raised" surfaces,
+ * short spring-like motion. Every component reads only these variables.
+ */
+
+:root {
+  --radius: 0.625rem;
+
+  /* color — neutral base */
+  --background: oklch(100% 0 0);
+  --foreground: oklch(14.5% 0 0);
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(14.5% 0 0);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(14.5% 0 0);
+  --primary: oklch(20.5% 0 0);
+  --primary-foreground: oklch(98.5% 0 0);
+  --secondary: oklch(97% 0 0);
+  --secondary-foreground: oklch(20.5% 0 0);
+  --muted: oklch(97% 0 0);
+  --muted-foreground: oklch(55.6% 0 0);
+  --accent: oklch(97% 0 0);
+  --accent-foreground: oklch(20.5% 0 0);
+  --destructive: oklch(57.7% 0.245 27.325);
+  --destructive-foreground: oklch(98.5% 0 0);
+  --border: oklch(92.2% 0 0);
+  --input: oklch(92.2% 0 0);
+  --ring: oklch(62% 0 0);
+  --hover: oklch(94.5% 0 0);
+
+  /* color — status tones (text/icon strength; fills are mixed from these) */
+  --error: oklch(50% 0.21 27.3);
+  --warning: oklch(50% 0.14 70);
+  --success: oklch(50% 0.13 152);
+  --info: oklch(50% 0.17 255);
+
+  /* color — accents used by specific components */
+  --blue: #0a7cff;
+  --blue-foreground: #fff;
+  --highlight: #2563eb;
+  --like: #f40051;
+  --badge-blue-bg: oklch(62% 0.19 258 / 0.12);
+  --badge-blue-fg: oklch(48% 0.17 258);
+  --badge-green-bg: oklch(62% 0.16 152 / 0.12);
+  --badge-green-fg: oklch(48% 0.125 152);
+  --badge-amber-bg: oklch(62% 0.15 75 / 0.14);
+  --badge-amber-fg: oklch(50% 0.115 75);
+  --chart-1: oklch(36% 0.165 262.9);
+  --chart-2: oklch(43.13% 0.198 262.9);
+  --chart-3: oklch(50.25% 0.231 262.9);
+  --chart-4: oklch(57.37% 0.215 262.9);
+  --chart-5: oklch(64.5% 0.174 262.9);
+  --gradient-1: oklch(70% 0.14 250);
+  --gradient-2: oklch(58% 0.17 295);
+  --gradient-3: oklch(62% 0.13 350);
+
+  /* app shell surfaces (sidebar, panels, canvases) */
+  --shell: #f0f0f0;
+  --shell-panel: #fff;
+  --shell-canvas: #fafafa;
+  --shell-field: #fff;
+  --shell-line: #e6e6e6;
+  --shell-line-strong: #dcdcdc;
+  --shell-fg: #171717;
+  --shell-fg-muted: #333;
+  --shell-fg-subtle: #5c5c5c;
+  --shell-fg-faint: #6d6d6d;
+  --scrollbar-thumb: #0000002e;
+  --selection: #00000029;
+  --skeleton-sweep: #0000000f;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-raise: cubic-bezier(0.6, 0.6, 0, 1);
+  --ease-glide: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-pop: cubic-bezier(0.34, 1.96, 0.64, 1);
+  --duration-fast: 0.15s;
+  --duration-base: 0.2s;
+  --duration-slow: 0.3s;
+
+  /* raised surfaces — layered tactile shadows (see .sx-raise) */
+  --drop: 0 0.5px 0.5px #00000014, 0 2px 2px -1px #00000014, 0 3px 3px -1.5px #00000014,
+    0 5px 5px -2.5px #00000012, 0 8px 8px -3px #0000000f, 0 12px 12px -6px #0000000d;
+  --drop-soft: 0 0.5px 0.5px #0000000d, 0 2px 2px -1px #00000009, 0 3px 3px -1.5px #00000008,
+    0 5px 5px -2.5px #00000006, 0 8px 8px -3px #00000004, 0 12px 12px -6px #00000003;
+  --raise-primary: inset 0 1px 0 #ffffff24, inset 0 1px 2px -0.5px #ffffff1f,
+    inset 0 8px 24px -4px #ffffff1a, inset 0 -4px 12px -4px #ffffff0f, 0 0 0 1px oklch(12.3% 0 0), var(--drop);
+  --raise-secondary: inset 0 1px 0 #ffffffe6, inset 0 1px 2px -0.5px #ffffffb3,
+    inset 0 -6px 12px -6px #0000000a, inset 0 -1px 0 #0000000d, 0 0 0 1px #0000000f, var(--drop-soft);
+  --raise-outline: inset 0 -1px 0 #0000000d, inset 0 -6px 12px -6px #00000009, 0 0 0 1px #00000012,
+    var(--drop-soft);
+  --raise-destructive-fill: #c11d22;
+  --raise-destructive: inset 0 1px 2px -0.5px #ffffff1f, inset 0 0.5px 0.5px #ffffff29,
+    inset 0 8px 24px -4px #ffffff29, inset 0 -4px 12px -4px #ffffff0f,
+    0 0 0 1px oklch(36.5% 0.197 26.4), 0 0.5px 0.5px #40000014, 0 2px 2px -1px #40000012,
+    0 3px 3px -1.5px #40000012, 0 5px 5px -2.5px #4000000f, 0 8px 8px -3px #4000000f,
+    0 12px 12px -6px #4000000d;
+  --raise-hover: brightness(1.25);
+  --raise-press: 0.985;
+
+  /* elevated overlays (popover, menu, dialog) */
+  --overlay-shadow: 0 0 0 1px #0000000f, 0 1px 1px #0000000a, 0 4px 8px -2px #0000000f,
+    0 12px 24px -6px #00000014, 0 24px 48px -12px #0000001a;
+}
+
+.dark {
+  --background: oklch(14.5% 0 0);
+  --foreground: oklch(98.5% 0 0);
+  --card: oklch(20.5% 0 0);
+  --card-foreground: oklch(98.5% 0 0);
+  --popover: oklch(20.5% 0 0);
+  --popover-foreground: oklch(98.5% 0 0);
+  --primary: oklch(92.2% 0 0);
+  --primary-foreground: oklch(20.5% 0 0);
+  --secondary: oklch(26.9% 0 0);
+  --secondary-foreground: oklch(98.5% 0 0);
+  --muted: oklch(26.9% 0 0);
+  --muted-foreground: oklch(70.8% 0 0);
+  --accent: oklch(26.9% 0 0);
+  --accent-foreground: oklch(98.5% 0 0);
+  --destructive: oklch(70.4% 0.191 22.216);
+  --destructive-foreground: oklch(98.5% 0 0);
+  --border: oklch(100% 0 0 / 0.1);
+  --input: oklch(100% 0 0 / 0.15);
+  --ring: oklch(55.6% 0 0);
+  --hover: var(--muted);
+
+  --error: oklch(70.4% 0.191 22.216);
+  --warning: oklch(70.4% 0.15 75);
+  --success: oklch(70.4% 0.15 152);
+  --info: oklch(70.4% 0.15 255);
+
+  --highlight: #3b82f6;
+  --badge-blue-bg: oklch(62% 0.19 258 / 0.2);
+  --badge-blue-fg: oklch(72% 0.145 258);
+  --badge-green-bg: oklch(62% 0.16 152 / 0.2);
+  --badge-green-fg: oklch(72% 0.16 152);
+  --badge-amber-bg: oklch(62% 0.15 75 / 0.2);
+  --badge-amber-fg: oklch(78% 0.135 75);
+  --chart-1: oklch(76.5% 0.11 262.9);
+  --chart-2: oklch(69.87% 0.145 262.9);
+  --chart-3: oklch(63.25% 0.181 262.9);
+  --chart-4: oklch(56.63% 0.219 262.9);
+  --chart-5: oklch(50% 0.23 262.9);
+  --gradient-1: oklch(78% 0.13 250);
+  --gradient-2: oklch(72% 0.16 295);
+  --gradient-3: oklch(76% 0.12 350);
+
+  --shell: #171717;
+  --shell-panel: #1c1c1c;
+  --shell-canvas: #191919;
+  --shell-field: #1b1b1b;
+  --shell-line: #2b2b2b;
+  --shell-line-strong: #303030;
+  --shell-fg: #ededed;
+  --shell-fg-muted: #d4d4d4;
+  --shell-fg-subtle: #a3a3a3;
+  --shell-fg-faint: #8e8e8e;
+  --scrollbar-thumb: #ffffff24;
+  --selection: #ffffff2e;
+  --skeleton-sweep: #ffffff12;
+
+  --drop: 0 0.5px 0.5px #00000029, 0 2px 2px -1px #0000001f, 0 3px 3px -1.5px #0000001a,
+    0 5px 5px -2.5px #00000014, 0 8px 8px -3px #0000000f, 0 12px 12px -6px #0000000d;
+  --drop-soft: var(--drop);
+  --raise-primary: inset 0 1px 0 #fffffff2, inset 0 1px 2px -0.5px #ffffffcc,
+    inset 0 12px 16px -10px #ffffffb3, inset 0 -12px 16px -10px #0000003d,
+    inset 0 -1px 2px -1px #00000024, 0 0 0 1px #00000066, var(--drop);
+  --raise-secondary: inset 0 1px 0 #ffffff1f, inset 0 1px 2px -0.5px #ffffff1a,
+    inset 0 8px 24px -4px #ffffff0f, inset 0 -4px 12px -4px #ffffff14, 0 0 0 1px #00000059, var(--drop);
+  --raise-outline: inset 0 8px 24px -4px #ffffff0a, inset 0 -4px 12px -4px #ffffff0d,
+    inset 0 0 0 1px #ffffff1a, var(--drop);
+  --raise-destructive-fill: #c8161b;
+  --raise-destructive: inset 0 1px 2px -0.5px #ffffff1f, inset 0 0.5px 0.5px #ffffff29,
+    inset 0 8px 24px -4px #ffffff29, inset 0 -4px 12px -4px #ffffff0f, 0 0 0 1px #00000059, var(--drop);
+  --raise-hover: brightness(1.06);
+
+  --overlay-shadow: 0 0 0 1px #ffffff14, 0 1px 1px #00000033, 0 4px 8px -2px #00000040,
+    0 12px 24px -6px #00000059, 0 24px 48px -12px #00000066;
+}
+
+/*
+ * Ink palette: <html data-palette="ink">, with or without .dark. White or true black, ink for actions,
+ * hairline borders; colour is left to statuses (green, amber, red) and to your photos.
+ */
+:root[data-palette="ink"] {
+  --background: #ffffff;
+  --foreground: #0b0b0c;
+  --card: #ffffff;
+  --card-foreground: #0b0b0c;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0c;
+  --primary: #0b0b0c;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #0b0b0c;
+  --muted: #f4f4f5;
+  --muted-foreground: #6b6b72;
+  --accent: #efeff1;
+  --accent-foreground: #0b0b0c;
+  --destructive: #b42323;
+  --destructive-foreground: #ffffff;
+  --border: #ececee;
+  --input: #dedee2;
+  --ring: #8e8e95;
+  --hover: #f2f2f3;
+  --error: #b42323;
+  --warning: #9a5208;
+  --success: #16794f;
+  --info: #52525b;
+  --blue: #0b0b0c;
+  --blue-foreground: #ffffff;
+  --highlight: #0b0b0c;
+  --badge-blue-bg: #efeff1;
+  --badge-blue-fg: #27272a;
+  --badge-green-bg: #e4f5ec;
+  --badge-green-fg: #16794f;
+  --badge-amber-bg: #fdf1df;
+  --badge-amber-fg: #9a5208;
+  --chart-1: #0b0b0c;
+  --chart-2: #3f3f46;
+  --chart-3: #6b6b72;
+  --chart-4: #a1a1a8;
+  --chart-5: #cfcfd4;
+  --gradient-1: #0b0b0c;
+  --gradient-2: #52525b;
+  --gradient-3: #a1a1a8;
+  --shell: #fafafa;
+  --shell-panel: #ffffff;
+  --shell-canvas: #ffffff;
+  --shell-field: #ffffff;
+  --shell-line: #ececee;
+  --shell-line-strong: #dedee2;
+  --shell-fg: #0b0b0c;
+  --shell-fg-muted: #2a2a2e;
+  --shell-fg-subtle: #5b5b62;
+  --shell-fg-faint: #6b6b72;
+}
+:root.dark[data-palette="ink"] {
+  --background: #000000;
+  --foreground: #f4f4f5;
+  --card: #0e0e0f;
+  --card-foreground: #f4f4f5;
+  --popover: #161617;
+  --popover-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #000000;
+  --secondary: #1f1f21;
+  --secondary-foreground: #f4f4f5;
+  --muted: #161617;
+  --muted-foreground: #8e8e95;
+  --accent: #1f1f21;
+  --accent-foreground: #f4f4f5;
+  --destructive: #ff8b8b;
+  --destructive-foreground: #1c0505;
+  --border: #ffffff14;
+  --input: #ffffff21;
+  --ring: #6b6b72;
+  --hover: #ffffff0d;
+  --error: #ff8b8b;
+  --warning: #f5be6c;
+  --success: #6ad7a0;
+  --info: #c4c4c9;
+  --blue: #f4f4f5;
+  --blue-foreground: #000000;
+  --highlight: #f4f4f5;
+  --badge-blue-bg: #ffffff12;
+  --badge-blue-fg: #e4e4e7;
+  --badge-green-bg: #3ecf8e1c;
+  --badge-green-fg: #6ad7a0;
+  --badge-amber-bg: #f5a5241a;
+  --badge-amber-fg: #f5be6c;
+  --chart-1: #f4f4f5;
+  --chart-2: #c4c4c9;
+  --chart-3: #8e8e95;
+  --chart-4: #5d5d64;
+  --chart-5: #3a3a40;
+  --gradient-1: #f4f4f5;
+  --gradient-2: #a1a1a8;
+  --gradient-3: #5d5d64;
+  --shell: #000000;
+  --shell-panel: #0e0e0f;
+  --shell-canvas: #000000;
+  --shell-field: #0e0e0f;
+  --shell-line: #ffffff14;
+  --shell-line-strong: #ffffff21;
+  --shell-fg: #f4f4f5;
+  --shell-fg-muted: #d4d4d8;
+  --shell-fg-subtle: #a1a1a8;
+  --shell-fg-faint: #8e8e95;
+}
+
+/* While colours change: controls do not fade on their own, and the circle reveal replaces the browser's cross-fade. */
+.sx-theme-switching,
+.sx-theme-switching * {
+  transition: none !important;
+}
+.sx-theme-reveal::view-transition-old(root),
+.sx-theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist, "Geist"), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-pixel: var(--font-departure, "Departure Mono"), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-hover: var(--hover);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-blue: var(--blue);
+  --color-highlight: var(--highlight);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-shell: var(--shell);
+  --color-shell-panel: var(--shell-panel);
+  --color-shell-canvas: var(--shell-canvas);
+  --color-shell-field: var(--shell-field);
+  --color-shell-line: var(--shell-line);
+  --color-shell-line-strong: var(--shell-line-strong);
+  --color-shell-fg: var(--shell-fg);
+  --color-shell-fg-muted: var(--shell-fg-muted);
+  --color-shell-fg-subtle: var(--shell-fg-subtle);
+  --color-shell-fg-faint: var(--shell-fg-faint);
+
+  --ease-out: var(--ease-out);
+  --ease-snap: var(--ease-snap);
+  --ease-ios: var(--ease-ios);
+  --ease-spring: var(--ease-spring);
+
+  --shadow-overlay: var(--overlay-shadow);
+  --shadow-drop: var(--drop);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--selection);
+  }
+}
+
+/*
+ * Raised surface: paints the fill + layered shadow on ::before so the element can
+ * scale/brighten without moving its content box. Add one tone class next to it.
+ *   <button class="sx-raise sx-raise-primary">…</button>
+ */
+@layer components {
+  .sx-raise {
+    position: relative;
+    isolation: isolate;
+  }
+  .sx-raise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -10;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--raise-fill, var(--background));
+    box-shadow: var(--raise-shadow, none);
+    transition:
+      scale var(--duration-base) var(--ease-raise),
+      filter var(--duration-base) var(--ease-raise),
+      box-shadow var(--duration-base) var(--ease-raise);
+  }
+  @media (hover: hover) {
+    .sx-raise:not(:disabled, [data-disabled]):hover::before {
+      filter: var(--raise-hover);
+    }
+  }
+  .sx-raise:not(:disabled, [data-disabled]):active::before,
+  .sx-raise[data-pressed]::before {
+    scale: var(--raise-press);
+  }
+  .sx-raise-primary {
+    --raise-fill: var(--primary);
+    --raise-shadow: var(--raise-primary);
+    color: var(--primary-foreground);
+  }
+  .sx-raise-secondary {
+    --raise-fill: var(--secondary);
+    --raise-shadow: var(--raise-secondary);
+    color: var(--secondary-foreground);
+  }
+  .sx-raise-outline {
+    --raise-fill: var(--background);
+    --raise-shadow: var(--raise-outline);
+    color: var(--foreground);
+  }
+  .dark .sx-raise-outline {
+    --raise-fill: oklch(17.9% 0 0);
+  }
+  .sx-raise-destructive {
+    --raise-fill: var(--raise-destructive-fill);
+    --raise-shadow: var(--raise-destructive);
+    color: var(--destructive-foreground);
+  }
+}

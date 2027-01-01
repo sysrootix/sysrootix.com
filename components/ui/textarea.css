@@ -1,0 +1,4 @@
+/* No visible corner grip; dragging the corner still resizes. */
+.sx-textarea::-webkit-resizer {
+  background: transparent;
+}

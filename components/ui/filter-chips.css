@@ -1,0 +1,49 @@
+/*
+ * Chips that are pressed join their pressed neighbours into one track: the shared
+ * edges disappear and the run gets one outline. The first chip of each run carries
+ * a darker pill, the rest of the run sits on the lighter track.
+ */
+.sx-filter-chips-item {
+  isolation: isolate;
+  border: 1px solid var(--border);
+  transition:
+    margin var(--duration-fast) var(--ease-snap),
+    border-radius var(--duration-fast) var(--ease-snap),
+    background-color var(--duration-fast) var(--ease-snap),
+    border-color var(--duration-fast) var(--ease-snap);
+}
+
+.sx-filter-chips-item[data-pressed] {
+  background-color: var(--muted);
+  border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+/* Neighbour pressed on the left, on the same row: no gap, no shared edge. A chip that starts a row (data-row-start, set from layout) stays on its own. */
+.sx-filter-chips-item[data-pressed]:has(+ .sx-filter-chips-item[data-pressed]:not([data-row-start])) {
+  border-inline-end-width: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.sx-filter-chips-item[data-pressed] + .sx-filter-chips-item[data-pressed]:not([data-row-start]) {
+  margin-inline-start: calc(var(--spacing) * -2);
+  border-inline-start-width: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* The first chip of a run paints the darker pill over the track. */
+.sx-filter-chips-item[data-pressed]:not([data-pressed] + .sx-filter-chips-item:not([data-row-start]))::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: 9999px;
+  background-color: var(--border);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-filter-chips-item {
+    transition: none;
+  }
+}

@@ -1,0 +1,150 @@
+/*
+ * Toast stack. Every toast is an absolutely placed pill pinned to the viewport edge. Collapsed, the newest sits in
+ * front and up to two older ones peek out behind it, each 10px further, 3% smaller and 15% fainter. Hovering or
+ * focusing the stack spreads it into a column, 8px apart. Positions, scale and opacity are all transitions, so a toast
+ * that arrives or leaves mid-hover turns around from where it is. A toast being dragged follows the pointer with no easing.
+ * Geometry lives in the components layer so utilities passed through `className` (width, padding, gap) still win.
+ */
+@layer components {
+  .sx-toaster {
+    position: fixed;
+    inset-inline: 0;
+    z-index: 100;
+    height: 0;
+    pointer-events: none;
+    outline: none;
+    --sx-dir: 1;
+    --sx-origin-y: top;
+  }
+  .sx-toaster[data-position^="top"] { top: 1rem; }
+  .sx-toaster[data-position^="bottom"] {
+    bottom: 1rem;
+    --sx-dir: -1;
+    --sx-origin-y: bottom;
+  }
+
+  .sx-toast {
+    --sx-i: min(var(--toast-index, 0), 2);
+    --sx-ty0: calc(var(--sx-dir) * var(--sx-i) * 10px);
+    --sx-sc0: calc(1 - 0.03 * var(--sx-i));
+    --sx-sc: var(--sx-sc0);
+    --sx-op: calc((1 - 0.15 * var(--sx-i)) * (1 - max(0, min(1, var(--toast-index, 0) - 2))));
+    --sx-tx: var(--toast-swipe-movement-x, 0px);
+    --sx-ty: calc(var(--sx-ty0) + var(--toast-swipe-movement-y, 0px));
+    position: absolute;
+    z-index: calc(1000 - var(--toast-index, 0));
+    box-sizing: border-box;
+    width: var(--sx-w, max-content);
+    max-width: min(32rem, calc(100vw - 2rem));
+    height: var(--toast-frontmost-height, var(--toast-height, auto));
+    margin: 0;
+    border-radius: 18px;
+    opacity: var(--sx-op);
+    pointer-events: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transform: translate3d(var(--sx-tx), var(--sx-ty), 0) scale(var(--sx-sc));
+    transition:
+      transform 0.35s var(--ease-out),
+      opacity 0.25s var(--ease-out),
+      height 0.25s var(--ease-out),
+      width 0.3s var(--ease-out);
+  }
+  .sx-toaster[data-position^="top"] .sx-toast { top: 0; }
+  .sx-toaster[data-position^="bottom"] .sx-toast { bottom: 0; }
+  .sx-toaster[data-position$="center"] .sx-toast { inset-inline: 0; margin-inline: auto; }
+  .sx-toaster[data-position$="start"] .sx-toast { inset-inline-start: 1rem; }
+  .sx-toaster[data-position$="end"] .sx-toast { inset-inline-end: 1rem; }
+  .sx-toaster[data-position$="center"] .sx-toast { transform-origin: center var(--sx-origin-y); }
+  .sx-toaster[data-position$="start"] .sx-toast { transform-origin: left var(--sx-origin-y); }
+  .sx-toaster[data-position$="end"] .sx-toast { transform-origin: right var(--sx-origin-y); }
+  [dir="rtl"] .sx-toaster[data-position$="start"] .sx-toast { transform-origin: right var(--sx-origin-y); }
+  [dir="rtl"] .sx-toaster[data-position$="end"] .sx-toast { transform-origin: left var(--sx-origin-y); }
+
+  /* Folded toasts take the width of the one in front, so the peeking edges sit exactly under its outline. */
+  .sx-toast:not([data-front]):not([data-expanded]) { width: var(--sx-front-w, var(--sx-w, max-content)); }
+
+  /* Only the front toast takes the pointer while the stack is folded. */
+  .sx-toast[data-front] { pointer-events: auto; cursor: grab; }
+  .sx-toast[data-front]:active { cursor: grabbing; }
+
+  /* Keeps the stack open while the pointer crosses the 8px gap between two toasts. */
+  .sx-toast::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 9px;
+  }
+  .sx-toaster[data-position^="top"] .sx-toast::after { top: 100%; }
+  .sx-toaster[data-position^="bottom"] .sx-toast::after { bottom: 100%; }
+
+  /* Spread out. */
+  .sx-toast[data-expanded] {
+    --sx-ty0: calc(var(--sx-dir) * (var(--toast-offset-y, 0px) + var(--toast-index, 0) * 8px));
+    --sx-sc0: 1;
+    --sx-op: 1;
+    height: var(--toast-height, auto);
+    pointer-events: auto;
+  }
+  .sx-toast[data-limited] { --sx-op: 0; pointer-events: none; }
+
+  /* Arrive and leave: 8px toward the edge and a hair smaller. */
+  .sx-toast[data-starting-style],
+  .sx-toast[data-ending-style] {
+    --sx-op: 0;
+    --sx-ty: calc(var(--sx-ty0) + var(--sx-dir) * -8px);
+    --sx-sc: calc(var(--sx-sc0) * 0.97);
+  }
+  .sx-toast[data-ending-style] { transition-duration: 0.25s, 0.2s, 0.25s; }
+
+  /* Thrown away: carry on in the direction of the drag. */
+  .sx-toast[data-ending-style][data-swipe-direction] { --sx-sc: var(--sx-sc0); }
+  .sx-toast[data-ending-style][data-swipe-direction="up"] { --sx-ty: calc(var(--sx-ty0) + var(--toast-swipe-movement-y, 0px) - 150%); }
+  .sx-toast[data-ending-style][data-swipe-direction="down"] { --sx-ty: calc(var(--sx-ty0) + var(--toast-swipe-movement-y, 0px) + 150%); }
+  .sx-toast[data-ending-style][data-swipe-direction="left"] { --sx-tx: calc(var(--toast-swipe-movement-x, 0px) - 150%); --sx-ty: var(--sx-ty0); }
+  .sx-toast[data-ending-style][data-swipe-direction="right"] { --sx-tx: calc(var(--toast-swipe-movement-x, 0px) + 150%); --sx-ty: var(--sx-ty0); }
+
+  .sx-toast[data-swiping] { transition: none; }
+
+  /* The pill: the fill and shadow sit on the toast, the content clips to the pill and hides while the toast is behind another. */
+  .sx-toast-content {
+    box-sizing: border-box;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    transition: opacity 0.25s var(--ease-out);
+  }
+  .sx-toast-content[data-behind]:not([data-expanded]) { opacity: 0; }
+
+  .sx-toast-in { animation: sx-toast-in 0.25s var(--ease-out) both; }
+  .sx-toast-out { animation: sx-toast-out 0.2s var(--ease-out) both; pointer-events: none; }
+
+  .sx-toast-check { stroke-dasharray: 1 2; animation: sx-toast-check 0.3s var(--ease-out) 0.08s both; }
+}
+
+@keyframes sx-toast-in {
+  from { opacity: 0; filter: blur(3px); scale: 0.7; }
+  to { opacity: 1; filter: blur(0); scale: 1; }
+}
+@keyframes sx-toast-out {
+  from { opacity: 1; filter: blur(0); scale: 1; }
+  to { opacity: 0; filter: blur(3px); scale: 0.7; }
+}
+@keyframes sx-toast-check {
+  from { stroke-dashoffset: 1.05; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Fade only: no travel, no scale, no drawing. Same layer and later in the file,. */
+@media (prefers-reduced-motion: reduce) {
+  @layer components {
+    .sx-toast { transition: opacity 0.2s var(--ease-out); }
+    .sx-toast[data-starting-style],
+    .sx-toast[data-ending-style] { --sx-ty: var(--sx-ty0); --sx-sc: var(--sx-sc0); }
+    .sx-toast[data-ending-style][data-swipe-direction] { --sx-tx: 0px; --sx-ty: var(--sx-ty0); }
+    .sx-toast-in, .sx-toast-out { animation-name: sx-toast-fade; scale: none; filter: none; }
+    .sx-toast-check { animation: none; stroke-dashoffset: 0; }
+  }
+}
+@keyframes sx-toast-fade { from { opacity: 0; } to { opacity: 1; } }

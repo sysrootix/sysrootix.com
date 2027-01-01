@@ -1,0 +1,73 @@
+/*
+ * Command menu surfaces. The backdrop is a 25% black wash with a 2px blur. The panel arrives 4px high and 4% small
+ * and leaves a little faster. Everything is a transition, so closing mid-open turns around from where it is.
+ * The highlight is a single block that slides and resizes between rows; the panel eases its height as the list changes.
+ * Geometry lives in the components layer so utilities passed through `className` (width, padding, gap) still win.
+ */
+@layer components {
+  .sx-command-overlay {
+    background-color: oklab(0 0 0 / 0.25);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    transition: opacity 0.2s var(--ease-out);
+  }
+  .sx-command-overlay[data-starting-style],
+  .sx-command-overlay[data-ending-style] { opacity: 0; }
+  .sx-command-overlay[data-ending-style] { transition-duration: 0.16s; }
+
+  .sx-command {
+    transform-origin: center;
+    transition:
+      translate 0.22s var(--ease-out),
+      scale 0.22s var(--ease-out),
+      opacity 0.2s var(--ease-out);
+  }
+  .sx-command[data-starting-style] {
+    translate: 0 -4px;
+    scale: 0.96;
+    opacity: 0;
+  }
+  .sx-command[data-ending-style] {
+    translate: 0 -2px;
+    scale: 0.98;
+    opacity: 0;
+    transition-duration: 0.16s;
+  }
+
+  .sx-command-size { overflow: hidden; }
+  .sx-command-size[data-ready] { transition: height 0.25s var(--ease-out); }
+
+  .sx-command-indicator {
+    position: absolute;
+    top: 0;
+    inset-inline: 0.5rem;
+    z-index: 0;
+    border-radius: 0.5rem;
+    background-color: var(--muted);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.15s var(--ease-out), height 0.15s var(--ease-out), opacity 0.12s var(--ease-out);
+  }
+  /* The first placement lands without travelling from the top of the list. */
+  .sx-command-size:not([data-ready]) .sx-command-indicator { transition: none; }
+
+  .sx-command-level { animation: sx-command-level 0.2s var(--ease-out) both; }
+
+  /* A group whose rows were all filtered out leaves no heading behind. */
+  .sx-command-group:not(:has([role="option"])) { display: none; }
+}
+
+@keyframes sx-command-level {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Fade only: no travel, no scale, no sliding highlight. */
+@media (prefers-reduced-motion: reduce) {
+  @layer components {
+    .sx-command[data-starting-style],
+    .sx-command[data-ending-style] { translate: none; scale: none; }
+    .sx-command-size[data-ready] { transition: none; }
+    .sx-command-indicator { transition: opacity 0.12s var(--ease-out); }
+  }
+}
