@@ -71,7 +71,7 @@ export function CasePage({ c, lang }: { c: Case; lang: Lang }) {
       {c.slug === "ui" && <section id="try" className="wrap pt-20 lg:pt-28" aria-label="sysrootix/ui"><Playground lang={lang} /></section>}
 
       {wides.length > 0 && (
-        <section id="screens" className={cn("wrap grid gap-4 pt-20 lg:pt-28", wides.length > 1 && "lg:grid-cols-2")} aria-label={p.screens}>
+        <section id="shots" className={cn("wrap grid gap-4 pt-20 lg:pt-28", wides.length > 1 && "lg:grid-cols-2")} aria-label={p.screens}>
           {wides.map((s) => <div key={s.src} data-reveal><Zoom {...s} label={p.zoom} /></div>)}
         </section>
       )}

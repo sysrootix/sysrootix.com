@@ -29,13 +29,13 @@ export function Footer({ lang }: { lang: Lang }) {
             <li><a className={item} href={TELEGRAM} data-place="footer" target="_blank" rel="noopener">Telegram</a></li>
             <li><a className={item} href={GITHUB} target="_blank" rel="noopener me">GitHub</a></li>
             <li><a className={item} href={`mailto:${MAIL}`} data-place="footer">{MAIL}</a></li>
-            <li><a className={item} href={t.footer.resume[0]} data-ev="resume">{t.footer.resume[1]}</a></li>
+            <li><a className={item} href={t.footer.resume[0]}>{t.footer.resume[1]}</a></li>
             {lang === "ru" && <li><a className={item} href="/support/">{t.footer.support}</a></li>}
           </ul>
         </nav>
       </div>
       <div className="mt-16 flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:justify-between">
-        <p>© {new Date().getFullYear()} {lang === "ru" ? "Никита Терехин" : "Nikita Terekhin"}. {t.footer.built} <a className="link" href={lang === "ru" ? "https://ui.sysrootix.com/ru/" : "https://ui.sysrootix.com/"}>sysrootix/ui</a></p>
+        <p>© {new Date().getFullYear()} {lang === "ru" ? "Никита Терехин" : "Nikita Terekhin"}. {t.footer.built} <a className="link" href={lang === "ru" ? "https://ui.sysrootix.com/ru" : "https://ui.sysrootix.com/"}>sysrootix/ui</a></p>
         <p>{t.footer.privacy}</p>
       </div>
     </footer>

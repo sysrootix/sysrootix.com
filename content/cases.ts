@@ -24,7 +24,6 @@ export type Case = {
   stack: string
   links: [string, string][]
   /** Тёмная или светлая обложка: от этого зависит рамка на ней. */
-  light?: boolean
   ru: CaseText
   en: CaseText
 }
@@ -87,8 +86,7 @@ export const cases: Case[] = [
     slug: "ui",
     name: "sysrootix/ui",
     stack: "TypeScript, React, Tailwind, Base UI, Motion",
-    links: [["https://ui.sysrootix.com/ru/", "ui.sysrootix.com"]],
-    light: true,
+    links: [["https://ui.sysrootix.com/ru", "ui.sysrootix.com"]],
     ru: {
       kind: "Свой продукт",
       line: "89 компонентов для React. Этот сайт собран на них.",

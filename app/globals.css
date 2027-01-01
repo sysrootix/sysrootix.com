@@ -50,6 +50,14 @@
 .sx-code pre { outline-offset: -3px; }
 
 /* Сцена за окном. Время суток ставит скрипт в <head> по часам Хабаровска, лишние картинки не грузятся. */
+/* Приветствие в чате по времени суток: видно верное ещё до загрузки скриптов. */
+.greet > * { display: none; }
+html:not([data-sky]) .greet > [data-sky="evening"],
+html[data-sky="morning"] .greet > [data-sky="morning"],
+html[data-sky="day"] .greet > [data-sky="day"],
+html[data-sky="evening"] .greet > [data-sky="evening"],
+html[data-sky="night"] .greet > [data-sky="night"] { display: inline; }
+
 .sky > * { display: none; }
 html:not([data-sky]) .sky > [data-sky="evening"],
 html[data-sky="morning"] .sky > [data-sky="morning"],

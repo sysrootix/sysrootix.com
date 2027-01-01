@@ -10,7 +10,7 @@ import { play } from "@/lib/sound"
 import { isOnline, localHour } from "@/lib/sky"
 import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
-import { useSky } from "./scene"
+import { SKIES } from "@/lib/sky"
 
 type Line = { id: number; from: "me" | "you"; text: string; link?: [href: string, label: string] }
 
@@ -45,7 +45,6 @@ export function Status({ t, className }: { t: Home["hero"]; className?: string }
 }
 
 export function Chat({ t, hero, telegram, works, className }: { t: Home["chat"]; hero: Home["hero"]; telegram: string; works: [href: string, name: string, img: string][]; className?: string }) {
-  const sky = useSky()
   const [lines, setLines] = React.useState<Line[]>([])
   const [typing, setTyping] = React.useState(false)
   const [draft, setDraft] = React.useState("")
@@ -112,7 +111,7 @@ export function Chat({ t, hero, telegram, works, className }: { t: Home["chat"];
       </header>
 
       <div ref={scroller} role="log" aria-live="polite" tabIndex={0} aria-label={t.label} className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain px-4 pt-2 pb-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset">
-        <Message><MessageContent><MessageBubble className="text-[15px]">{t.greet[sky]}</MessageBubble></MessageContent></Message>
+        <Message><MessageContent><MessageBubble className="text-[15px]"><span className="greet">{SKIES.map((s) => <span key={s} data-sky={s}>{t.greet[s]}</span>)}</span></MessageBubble></MessageContent></Message>
         <Message>
           <MessageContent>
             <MessageBubble className="w-full text-[15px]">

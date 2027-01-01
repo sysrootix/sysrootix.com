@@ -23,8 +23,8 @@ export function Contact({ lang }: { lang: Lang }) {
   const mail = `mailto:${MAIL}?subject=${encodeURIComponent("sysrootix.com")}&body=${encodeURIComponent(text)}`
 
   const copy = () =>
-    navigator.clipboard.writeText(text).then(
-      () => { setCopied(true); play("copy"); track("brief-copy"); setTimeout(() => setCopied(false), 1800) },
+    Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(
+      () => { setCopied(true); play("copy"); track("lead-brief-copy"); setTimeout(() => setCopied(false), 1800) },
       () => toast(t.failed, { state: "error" }),
     )
 
@@ -54,7 +54,7 @@ export function Contact({ lang }: { lang: Lang }) {
           <Textarea id="words" value={words} onChange={(e) => setWords(e.target.value)} maxLength={1200} rows={4} placeholder={t.placeholder} className="mt-2.5 min-h-28 text-base" />
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2.5">
             <div className="flex items-center gap-2.5 max-sm:w-full">
-              <LinkButton className="h-12 px-7 text-base max-sm:flex-1" href={telegram(text)} data-place="contact" target="_blank" rel="noopener">{t.send}</LinkButton>
+              <LinkButton className="h-12 px-7 text-base max-sm:flex-1 max-sm:px-3" href={telegram(text)} data-place="contact" target="_blank" rel="noopener">{t.send}</LinkButton>
               <Button rounded variant="outline" size="icon" className="size-12" aria-label={copied ? t.copied : t.copy} title={t.copy} onClick={copy}>{copied ? <IconCheck className="size-5" stroke={1.75} /> : <IconCopy className="size-5" stroke={1.75} />}</Button>
             </div>
             <span className="text-[15px] text-muted-foreground">{t.or} <a href={mail} data-place="contact" className="link py-2 text-foreground">{MAIL}</a></span>

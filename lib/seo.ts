@@ -28,7 +28,7 @@ export const person = (lang: Lang) => ({
   "@type": "Person", "@id": `${SITE}/#nikita`,
   name: lang === "ru" ? "Никита Терехин" : "Nikita Terekhin",
   alternateName: ["sysrootix", lang === "ru" ? "Nikita Terekhin" : "Никита Терехин"],
-  url: SITE + "/", image: abs("/assets/icon-512.png"), email: `mailto:${MAIL}`,
+  url: SITE + "/", image: abs("/assets/icon-512.png"), email: MAIL,
   jobTitle: lang === "ru" ? "Разработчик и технический руководитель" : "Developer and technical lead",
   address: { "@type": "PostalAddress", addressLocality: lang === "ru" ? "Хабаровск" : "Khabarovsk", addressCountry: "RU" },
   knowsAbout: ["Rust", "TypeScript", "Swift", "React", "Next.js", "Expo", "SwiftUI", "PostgreSQL", "Telegram Mini Apps", "CRM", "1C"],

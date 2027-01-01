@@ -19,6 +19,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
     <html lang={lang} className={fonts} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: appearanceScript + skyScript }} />
+        <noscript><style>{"@layer theme{.sx-accordion-panel[hidden]{display:block!important;height:auto!important}}"}</style></noscript>
         <script defer src="/stats.js" />
         {/* Обычные переходы между страницами: браузер готовит следующую, когда палец или курсор уже на ссылке. */}
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: '{"prefetch":[{"where":{"href_matches":["/*","/en/*"]},"eagerness":"moderate"}]}' }} />

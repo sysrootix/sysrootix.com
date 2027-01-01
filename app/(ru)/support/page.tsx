@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <section id="wallets" className="wrap pt-10 md:pt-16">
       <h1 className="title">Поддержать проекты</h1>
-      <p className="lead mt-5 max-w-[36rem]"><b>Игры и открытые программы бесплатны.</b> Если что-то пригодилось, можно прислать крипту. Support my free projects with crypto.</p>
+      <p className="lead mt-5 max-w-[36rem]"><b>Игры и открытые программы бесплатны.</b> Если что-то пригодилось, можно прислать крипту. <span lang="en">Support my free projects with crypto.</span></p>
       <ul className="mt-10 grid gap-3 lg:grid-cols-2">
         {wallets.map(([name, address, qr]) => (
           <li key={name} className="flex items-center gap-5 rounded-[24px] bg-sand p-5 sm:p-6">

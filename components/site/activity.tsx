@@ -19,7 +19,7 @@ export function Activity({ days, lang }: { days: [string, number][]; lang: Lang 
   const sorted = days.map((d) => d[1]).sort((a, b) => a - b)
   return (
     <div ref={box} className="min-w-0">
-      <Heatmap data={days.map(([date, value]) => ({ date, value }))} endDate={days[days.length - 1][0]} weeks={weeks} max={sorted[Math.floor(sorted.length * 0.95)]} locale={lang === "ru" ? "ru-RU" : "en-US"} formatValue={t.day} label={t.activityLink} labels={{ less: t.less, more: t.more, empty: t.none }} />
+      <Heatmap data={days.map(([date, value]) => ({ date, value }))} endDate={days[days.length - 1][0]} weeks={weeks} max={sorted[Math.floor(sorted.length * 0.95)]} locale={lang === "ru" ? "ru-RU" : "en-US"} formatValue={t.day} label={lang === "ru" ? "Активность на GitHub по дням" : "GitHub activity by day"} labels={{ less: t.less, more: t.more, empty: t.none }} />
     </div>
   )
 }
